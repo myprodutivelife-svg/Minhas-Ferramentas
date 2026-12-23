@@ -1,0 +1,1734 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadência — Editor de Cifras &amp; Piano</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005147',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F6B5E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#A23E18',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#5C1900',
+        'light-tertiary': '#723625',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F3',
+        'light-on-background': '#181C1B',
+        'light-surface': '#FAF8F3',
+        'light-on-surface': '#181C1B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE6',
+        'light-surface-container': '#EBE6DA',
+        'light-surface-container-high': '#E2DDD0',
+        'light-surface-container-highest': '#D8D2C4',
+        'light-on-surface-variant': '#3F4946',
+        'light-outline': '#6B7472',
+        'light-outline-variant': '#C8C2B4',
+        'dark-primary': '#86D5C5',
+        'dark-on-primary': '#003730',
+        'dark-primary-container': '#0F6B5E',
+        'dark-on-primary-container': '#99E8D8',
+        'dark-secondary': '#FFB59C',
+        'dark-on-secondary': '#5C1900',
+        'dark-secondary-container': '#852A03',
+        'dark-on-secondary-container': '#FFA080',
+        'dark-tertiary': '#FFB5A0',
+        'dark-on-tertiary': '#552010',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313634',
+        'dark-on-surface-variant': '#BEC9C5',
+        'dark-outline': '#889390',
+        'dark-outline-variant': '#3F4946',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-surface font-body" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Studio Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand + Navigation + Song Switcher -->
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">piano</span>
+            </span>
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Cadência</span>
+          </div>
+
+          <div class="h-6 w-px bg-light-outline-variant hidden sm:block" aria-hidden="true"></div>
+
+          <nav aria-label="Navegação principal" class="flex items-center gap-gutter-xs">
+            <a href="CadenciaWorkspace.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-lg">Editor &amp; Piano</span>
+            </a>
+            <a href="../cadencia-biblioteca/CadenciaBiblioteca.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">library_music</span>
+              <span data-design-text-token="label-lg">Biblioteca</span>
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="song-select" class="sr-only">Selecionar cifra</label>
+            <select id="song-select" class="rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg py-gutter-xs pl-gutter-sm pr-gutter-lg focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="moon-river">Moon River (Jazz Waltz)</option>
+              <option value="garota-ipanema">Garota de Ipanema (Bossa Nova)</option>
+              <option value="nova-cifra">+ Nova cifra em branco</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Musical Metadata & Transpose Controls -->
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-sm py-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tom</span>
+            <button id="transpose-down" type="button" aria-label="Descer meio tom" class="inline-flex items-center justify-center w-6 h-6 rounded-sm hover:bg-light-surface-container text-light-on-surface">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+            </button>
+            <span id="song-key-badge" class="font-mono text-mono-md text-light-primary tabular-nums px-gutter-xs" data-design-text-token="mono-md">C</span>
+            <button id="transpose-up" type="button" aria-label="Subir meio tom" class="inline-flex items-center justify-center w-6 h-6 rounded-sm hover:bg-light-surface-container text-light-on-surface">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-sm py-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">BPM</span>
+            <input id="bpm-input" type="number" value="80" min="40" max="240" aria-label="Andamento em BPM" class="w-14 bg-transparent border-0 p-0 text-center font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+          </div>
+
+          <div class="flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-sm py-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Compasso</span>
+            <select id="time-sig-select" aria-label="Fórmula de compasso" class="bg-transparent border-0 p-0 pr-5 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+              <option value="3/4" selected>3/4</option>
+              <option value="4/4">4/4</option>
+              <option value="2/4">2/4</option>
+              <option value="6/8">6/8</option>
+            </select>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="save-chart-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+            <span data-design-text-token="label-lg">Salvar cifra</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Split Studio -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-gutter-lg pb-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- LEFT COLUMN (7/12 ~58%): Practice Transport + Real Book Bar-Grid Editor -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-md" aria-label="Editor de Cifra">
+
+        <!-- Practice / Continuous Playback & Metronome Bar -->
+        <div class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md" role="region" aria-label="Modo de Prática e Metrônomo">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="practice-play-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+              <span id="practice-play-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+              <span id="practice-play-label" data-design-text-token="label-lg">Praticar</span>
+            </button>
+
+            <button id="practice-stop-btn" type="button" aria-label="Parar e voltar ao início" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">stop</span>
+            </button>
+
+            <!-- Visual Beat Metronome -->
+            <div class="flex items-center gap-gutter-xs pl-gutter-sm border-l border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant mr-1" data-design-text-token="label-sm">Pulso</span>
+              <div id="metronome-beats" class="flex items-center gap-gutter-xs" aria-label="Indicador de tempos do compasso">
+                <!-- Beat dots rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Options -->
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button id="toggle-metronome-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">timer</span>
+              <span data-design-text-token="label-sm">Metrônomo</span>
+            </button>
+
+            <button id="toggle-accomp-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">piano</span>
+              <span data-design-text-token="label-sm">Acompanhamento</span>
+            </button>
+
+            <button id="toggle-loop-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">repeat</span>
+              <span data-design-text-token="label-sm">Repetir</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Palette-Assisted Bar Builder Toolbar -->
+        <div class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Compasso ativo:</span>
+              <span id="active-bar-label" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface tabular-nums" data-design-text-token="mono-sm">#1 · C6</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-action="insert-bar" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Compasso</span>
+              </button>
+              <button type="button" data-action="toggle-repeat-sign" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-sm hover:bg-light-surface-container" title="Inserir sinal de repetição %">
+                <span data-design-text-token="mono-sm">%</span>
+              </button>
+              <button type="button" data-action="split-bar" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container" title="Dividir compasso em 2 acordes">
+                <span data-design-text-token="label-sm">2 acordes</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Chord & Notation Controls -->
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <div class="flex items-center gap-gutter-xs flex-1 min-w-48">
+              <label for="bar-chord-input" class="sr-only">Acorde do compasso selecionado</label>
+              <input id="bar-chord-input" type="text" value="C6" placeholder="Ex: CΔ7 ou F#ø7 B7♭9" class="w-full px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-title text-title-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="apply-bar-chord-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">
+                <span data-design-text-token="label-sm">Aplicar</span>
+              </button>
+            </div>
+
+            <!-- Section & Barline Quick Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Marcadores de seção e barras">
+              <button type="button" data-section="Intro" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high">Intro</button>
+              <button type="button" data-section="A" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high">A</button>
+              <button type="button" data-section="B" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high">B</button>
+              <button type="button" data-barline="start-repeat" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-mono text-mono-sm hover:bg-light-surface-container-high" title="Início de ritornelo">|: </button>
+              <button type="button" data-barline="end-repeat" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-mono text-mono-sm hover:bg-light-surface-container-high" title="Fim de ritornelo">:|</button>
+              <button type="button" data-ending="1." class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-mono text-mono-sm hover:bg-light-surface-container-high" title="Casa 1">1.</button>
+              <button type="button" data-ending="2." class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-mono text-mono-sm hover:bg-light-surface-container-high" title="Casa 2">2.</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lead Sheet Paper (Real Book / iReal Pro 4-column bar grid) -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+          <!-- Song Sheet Header -->
+          <header class="flex flex-wrap items-baseline justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-light-outline-variant">
+            <div>
+              <p id="sheet-style" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">No estilo de: Jazz Waltz</p>
+              <h1 id="sheet-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg" contenteditable="true">Moon River</h1>
+            </div>
+            <div class="flex items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+              <span id="sheet-meta-key" data-design-text-token="mono-sm">Tom C</span>
+              <span aria-hidden="true">|</span>
+              <span id="sheet-meta-bpm" data-design-text-token="mono-sm">80 BPM</span>
+              <span aria-hidden="true">|</span>
+              <span id="sheet-meta-timesig" data-design-text-token="mono-sm">3/4</span>
+            </div>
+          </header>
+
+          <!-- 4-Column Bar Grid (Rendered by JS) -->
+          <div id="chord-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-y-gutter-md" role="grid" aria-label="Grade de compassos da cifra">
+            <!-- Bars injected here -->
+          </div>
+
+          <footer class="mt-gutter-lg pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Clique em qualquer acorde da grade para ver as aberturas no piano ou editar o compasso.</span>
+            <span class="font-mono text-mono-sm tabular-nums" id="sheet-bar-count" data-design-text-token="mono-sm">34 compassos</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN (5/12 ~42%): Sticky Piano Voicings + Dictionary & Custom Chords -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-20 flex flex-col gap-gutter-md" aria-label="Piano e Dicionário de Acordes">
+
+        <!-- PIANO VOICINGS & INVERSIONS CARD -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex flex-col gap-gutter-md">
+          <!-- Selected Chord Summary Header -->
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <div class="flex items-center gap-gutter-sm">
+                <h2 id="piano-chord-symbol" class="font-headline text-display-lg-mobile text-light-primary" data-design-text-token="display-lg-mobile">C6</h2>
+                <span id="piano-custom-badge" class="hidden px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Personalizado</span>
+              </div>
+              <p id="piano-chord-name" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dó maior com sexta</p>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs">
+              <!-- COMPONENT: button-icon -->
+              <button id="play-chord-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ouvir acorde no piano" title="Ouvir acorde" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Notes & Interval Formula -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Notas:</span>
+              <span id="piano-notes-list" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">C · E · G · A</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Graus:</span>
+              <span id="piano-intervals-list" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">1 · 3 · 5 · 6</span>
+            </div>
+          </div>
+
+          <!-- Voicings & Inversions Chips -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Aberturas (voicings) e inversões</span>
+            <div id="voicing-chips" class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Selecionar abertura ou inversão">
+              <!-- Chips injected by JS -->
+            </div>
+          </div>
+
+          <!-- 2-Octave Interactive Piano Keyboard (C3 - B4) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span id="piano-mode-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Toque nas teclas para ouvir</span>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-secondary inline-block"></span>
+                  <span data-design-text-token="body-sm">Tônica</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+                  <span data-design-text-token="body-sm">Extensões</span>
+                </span>
+              </div>
+            </div>
+
+            <div id="piano-keyboard" class="relative w-full h-36 select-none rounded border border-light-outline-variant bg-light-surface-container-highest overflow-hidden" role="group" aria-label="Teclado de piano de duas oitavas">
+              <!-- White and Black keys rendered by JS -->
+            </div>
+          </div>
+        </article>
+
+        <!-- DICTIONARY & CUSTOM CHORD TABS CARD -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex flex-col gap-gutter-md">
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+            <div role="tablist" aria-label="Dicionário e criação de acordes" class="flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant">
+              <button role="tab" id="tab-dictionary" aria-selected="true" aria-controls="panel-dictionary" tabindex="0" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg">Dicionário</span>
+              </button>
+              <button role="tab" id="tab-custom" aria-selected="false" aria-controls="panel-custom" tabindex="-1" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-lg">Acorde personalizado</span>
+              </button>
+            </div>
+
+            <!-- TAB PANEL 1: COMPLETE CHORD DICTIONARY -->
+            <div role="tabpanel" id="panel-dictionary" aria-labelledby="tab-dictionary" tabindex="0" class="pt-gutter-md flex flex-col gap-gutter-md">
+              <!-- Search Field -->
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                <span class="sr-only">Buscar acorde no dicionário</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="dict-search" type="search" placeholder="Buscar por símbolo ou qualidade (ex: ø7, Δ7, ♭9)" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+
+              <!-- Root Note Selector -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nota fundamental</span>
+                <div id="dict-roots" class="grid grid-cols-6 gap-gutter-xs" role="group" aria-label="Selecionar tônica do dicionário">
+                  <!-- Root buttons injected by JS -->
+                </div>
+              </div>
+
+              <!-- Category Filter Chips -->
+              <div id="dict-categories" class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filtrar por qualidade">
+                <!-- Category chips injected by JS -->
+              </div>
+
+              <!-- Chord Dictionary Grid -->
+              <div id="dict-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm max-h-64 overflow-y-auto pr-gutter-xs">
+                <!-- Chord cards injected by JS -->
+              </div>
+            </div>
+
+            <!-- TAB PANEL 2: CUSTOM CHORD BUILDER -->
+            <div role="tabpanel" id="panel-custom" aria-labelledby="tab-custom" tabindex="0" hidden class="pt-gutter-md hidden flex-col gap-gutter-md">
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Clique diretamente nas teclas do piano acima para escolher as notas do seu acorde personalizado e salve no dicionário.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Símbolo da cifra</span>
+                  <input id="custom-chord-symbol" type="text" placeholder="Ex: CΔ9(#11)" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-title text-title-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Descrição / Abertura</span>
+                  <input id="custom-chord-desc" type="text" placeholder="Ex: Voicing Quartal" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+              </div>
+
+              <!-- Selected Notes Pills -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Teclas selecionadas no piano</span>
+                  <button id="clear-custom-notes-btn" type="button" class="font-label text-label-sm text-light-secondary hover:underline">Limpar teclas</button>
+                </div>
+                <div id="custom-notes-chips" class="flex flex-wrap items-center gap-gutter-xs min-h-8 p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <!-- Note chips injected by JS -->
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+                <button id="save-custom-chord-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg">Salvar no dicionário</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Share & Export PDF Modal -->
+  <div id="share-export-modal" hidden role="dialog" aria-modal="true" aria-labelledby="share-modal-title" class="hidden fixed inset-0 z-50 items-center justify-center p-gutter-md bg-light-on-surface/40">
+    <div class="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md text-light-on-surface">
+      <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">picture_as_pdf</span>
+          <h2 id="share-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Compartilhar e Exportar PDF</h2>
+        </div>
+        <button id="close-share-modal-btn" type="button" aria-label="Fechar janela" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Share Link Section -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Link de compartilhamento</span>
+        <div class="flex items-center gap-gutter-xs">
+          <input id="share-link-input" type="text" readonly value="https://cadencia.app/cifra/moon-river?tom=C" class="flex-1 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:ring-0">
+          <button id="copy-share-link-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-sm">Copiar</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <label for="share-permission-select" class="font-body text-body-sm text-light-on-surface-variant">Permissão:</label>
+          <select id="share-permission-select" class="rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm py-1 pl-gutter-sm pr-gutter-lg focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="view">Somente leitura e prática</option>
+            <option value="copy">Permitir cópia para biblioteca</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PDF Export Options -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Configurações do PDF (Grade Real Book)</span>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tamanho do papel</span>
+            <select id="pdf-paper-select" class="rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md py-gutter-xs px-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="A4">A4 (210 × 297 mm)</option>
+              <option value="Carta">Carta (Letter)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Orientação</span>
+            <select id="pdf-orient-select" class="rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md py-gutter-xs px-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="Retrato">Retrato</option>
+              <option value="Paisagem">Paisagem</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+          <input id="pdf-include-piano" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Incluir dicionário de shapes no piano ao rodapé</span>
+        </label>
+
+        <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+          <input id="pdf-include-meta" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Incluir tonalidade, andamento (BPM) e estilo</span>
+        </label>
+
+        <!-- Print Preview Summary -->
+        <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p id="pdf-preview-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Moon River — Tom C</p>
+            <p id="pdf-preview-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">A4 · Retrato · 36 compassos · com shapes</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">Pronto para impressão</span>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button id="cancel-share-modal-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button id="confirm-export-pdf-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg">Exportar PDF</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="studio-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-gutter-md py-gutter-sm rounded bg-light-on-surface text-light-surface-container-lowest font-label text-label-lg">
+    <span id="studio-toast-msg" data-design-text-token="label-lg">Cifra salva!</span>
+  </div>
+
+  <script>
+    (function () {
+      const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+      const DISPLAY_NOTE_NAMES = {
+        'C': 'C', 'C#': 'C♯', 'Db': 'D♭', 'D': 'D', 'D#': 'D♯', 'Eb': 'E♭',
+        'E': 'E', 'F': 'F', 'F#': 'F♯', 'Gb': 'G♭', 'G': 'G', 'G#': 'G♯',
+        'Ab': 'A♭', 'A': 'A', 'A#': 'A♯', 'Bb': 'B♭', 'B': 'B'
+      };
+      const SEMITONE_MAP = {
+        'C': 0, 'B#': 0, 'C#': 1, 'C♯': 1, 'Db': 1, 'D♭': 1,
+        'D': 2, 'D#': 3, 'D♯': 3, 'Eb': 3, 'E♭': 3, 'E': 4, 'Fb': 4,
+        'F': 5, 'E#': 5, 'F#': 6, 'F♯': 6, 'Gb': 6, 'G♭': 6,
+        'G': 7, 'G#': 8, 'G♯': 8, 'Ab': 8, 'A♭': 8,
+        'A': 9, 'A#': 10, 'A♯': 10, 'Bb': 10, 'B♭': 10, 'B': 11, 'Cb': 11
+      };
+
+      const CHORD_QUALITIES = [
+        { suffix: '', name: 'Maior', cat: 'Maiores', intervals: [0, 4, 7], degrees: ['1', '3', '5'] },
+        { suffix: '6', name: 'Maior com sexta', cat: 'Maiores', intervals: [0, 4, 7, 9], degrees: ['1', '3', '5', '6'] },
+        { suffix: 'Δ7', name: 'Maior com sétima maior', cat: 'Maiores', intervals: [0, 4, 7, 11], degrees: ['1', '3', '5', '7M'] },
+        { suffix: 'Δ9', name: 'Maior com 7M e 9ª', cat: 'Maiores', intervals: [0, 4, 7, 11, 14], degrees: ['1', '3', '5', '7M', '9'] },
+        { suffix: 'Δ7#11', name: 'Lídio (7M e ♯11)', cat: 'Maiores', intervals: [0, 4, 7, 11, 18], degrees: ['1', '3', '5', '7M', '♯11'] },
+        { suffix: '-', name: 'Menor tríade', cat: 'Menores', intervals: [0, 3, 7], degrees: ['1', '♭3', '5'] },
+        { suffix: '-6', name: 'Menor com sexta', cat: 'Menores', intervals: [0, 3, 7, 9], degrees: ['1', '♭3', '5', '6'] },
+        { suffix: '-7', name: 'Menor com sétima', cat: 'Menores', intervals: [0, 3, 7, 10], degrees: ['1', '♭3', '5', '♭7'] },
+        { suffix: '-9', name: 'Menor com nona', cat: 'Menores', intervals: [0, 3, 7, 10, 14], degrees: ['1', '♭3', '5', '♭7', '9'] },
+        { suffix: '-Δ7', name: 'Menor com sétima maior', cat: 'Menores', intervals: [0, 3, 7, 11], degrees: ['1', '♭3', '5', '7M'] },
+        { suffix: '7', name: 'Dominante com sétima', cat: 'Dominantes', intervals: [0, 4, 7, 10], degrees: ['1', '3', '5', '♭7'] },
+        { suffix: '9', name: 'Dominante com nona', cat: 'Dominantes', intervals: [0, 4, 7, 10, 14], degrees: ['1', '3', '5', '♭7', '9'] },
+        { suffix: '13', name: 'Dominante com 13ª', cat: 'Dominantes', intervals: [0, 4, 7, 10, 21], degrees: ['1', '3', '5', '♭7', '13'] },
+        { suffix: '7sus4', name: 'Dominante suspenso', cat: 'Dominantes', intervals: [0, 5, 7, 10], degrees: ['1', '4', '5', '♭7'] },
+        { suffix: '7♭9', name: 'Dominante com ♭9', cat: 'Alterados', intervals: [0, 4, 7, 10, 13], degrees: ['1', '3', '5', '♭7', '♭9'] },
+        { suffix: '7#11', name: 'Lídio dominante (7♯11)', cat: 'Alterados', intervals: [0, 4, 7, 10, 18], degrees: ['1', '3', '5', '♭7', '♯11'] },
+        { suffix: '7alt', name: 'Dominante alterado', cat: 'Alterados', intervals: [0, 4, 10, 13, 20], degrees: ['1', '3', '♭7', '♭9', '♯5'] },
+        { suffix: 'ø7', name: 'Meio-diminuto (m7♭5)', cat: 'Diminutos', intervals: [0, 3, 6, 10], degrees: ['1', '♭3', '♭5', '♭7'] },
+        { suffix: '°7', name: 'Diminuto completo', cat: 'Diminutos', intervals: [0, 3, 6, 9], degrees: ['1', '♭3', '♭5', '𝄫7'] }
+      ];
+
+      // Songs matching the attached Real Book / iReal Pro format
+      const SONGS = {
+        'moon-river': {
+          title: 'Moon River',
+          style: 'Jazz Waltz',
+          key: 'C',
+          bpm: 80,
+          timeSig: '3/4',
+          bars: [
+            { chords: ['C6'], section: 'Intro', timeSig: '3/4', barlineLeft: '|' },
+            { chords: ['A7'], barlineLeft: '|' },
+            { chords: ['D-7'], barlineLeft: '|' },
+            { chords: ['G7'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['CΔ7'], section: 'A', repeatLabel: 'Repeat', barlineLeft: '|:' },
+            { chords: ['A-7'], barlineLeft: '|' },
+            { chords: ['FΔ7#11'], barlineLeft: '|' },
+            { chords: ['CΔ7'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['FΔ7#11'], barlineLeft: '|' },
+            { chords: ['CΔ7'], barlineLeft: '|' },
+            { chords: ['Bø7'], barlineLeft: '|' },
+            { chords: ['E7♭9'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['A-'], ending: '1.', barlineLeft: '|' },
+            { chords: ['A-7'], barlineLeft: '|' },
+            { chords: ['FΔ7'], barlineLeft: '|' },
+            { chords: ['Bb7#11'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['A-'], barlineLeft: '|' },
+            { chords: ['F#ø7', 'B7♭9'], barlineLeft: '|' },
+            { chords: ['E-7', 'A7'], barlineLeft: '|' },
+            { chords: ['D-7', 'G7'], barlineLeft: '|', barlineRight: ':|' },
+
+            { chords: ['A-7'], ending: '2.', barlineLeft: '|' },
+            { chords: ['%'], barlineLeft: '|' },
+            { chords: ['F#ø7'], barlineLeft: '|' },
+            { chords: ['F-6'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['CΔ7'], barlineLeft: '|' },
+            { chords: ['FΔ7#11'], barlineLeft: '|' },
+            { chords: ['CΔ7'], barlineLeft: '|' },
+            { chords: ['F7'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['E-7'], section: 'B', barlineLeft: '||' },
+            { chords: ['A-7'], barlineLeft: '|' },
+            { chords: ['Ab7'], barlineLeft: '|' },
+            { chords: ['G7'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['C6'], barlineLeft: '|' },
+            { chords: ['A7'], barlineLeft: '|' },
+            { chords: ['D-7'], barlineLeft: '|' },
+            { chords: ['G7'], barlineLeft: '|', barlineRight: ':|' }
+          ]
+        },
+        'garota-ipanema': {
+          title: 'Garota de Ipanema',
+          style: 'Bossa Nova',
+          key: 'F',
+          bpm: 132,
+          timeSig: '4/4',
+          bars: [
+            { chords: ['FΔ7'], section: 'A', timeSig: '4/4', barlineLeft: '|:' },
+            { chords: ['%'], barlineLeft: '|' },
+            { chords: ['G7'], barlineLeft: '|' },
+            { chords: ['%'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['G-7'], barlineLeft: '|' },
+            { chords: ['Gb7#11'], barlineLeft: '|' },
+            { chords: ['FΔ7'], ending: '1.', barlineLeft: '|' },
+            { chords: ['Gb7'], barlineLeft: '|', barlineRight: ':|' },
+
+            { chords: ['FΔ7'], ending: '2.', barlineLeft: '|' },
+            { chords: ['%'], barlineLeft: '|' },
+            { chords: ['F#Δ7'], section: 'B', barlineLeft: '||' },
+            { chords: ['%'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['B7'], barlineLeft: '|' },
+            { chords: ['%'], barlineLeft: '|' },
+            { chords: ['F#-7'], barlineLeft: '|' },
+            { chords: ['%'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['D7'], barlineLeft: '|' },
+            { chords: ['%'], barlineLeft: '|' },
+            { chords: ['G-7'], barlineLeft: '|' },
+            { chords: ['Eb7'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['A-7'], barlineLeft: '|' },
+            { chords: ['D7♭9'], barlineLeft: '|' },
+            { chords: ['G-7'], barlineLeft: '|' },
+            { chords: ['C7♭9'], barlineLeft: '|', barlineRight: '||' }
+          ]
+        },
+        'nova-cifra': {
+          title: 'Nova Cifra',
+          style: 'MPB / Jazz',
+          key: 'C',
+          bpm: 100,
+          timeSig: '4/4',
+          bars: [
+            { chords: ['CΔ7'], section: 'A', timeSig: '4/4', barlineLeft: '|:' },
+            { chords: ['A-7'], barlineLeft: '|' },
+            { chords: ['D-7'], barlineLeft: '|' },
+            { chords: ['G7'], barlineLeft: '|', barlineRight: ':|' }
+          ]
+        }
+      };
+
+      // State
+      let currentSongId = 'moon-river';
+      let currentSong = JSON.parse(JSON.stringify(SONGS['moon-river']));
+      let transposeOffset = 0;
+      let selectedBarIdx = 0;
+      let selectedChordSubIdx = 0;
+      let selectedInversion = 0;
+      let activeTab = 'dictionary'; // 'dictionary' | 'custom'
+      let dictRoot = 'C';
+      let dictCategory = 'Todos';
+      let dictSearchQuery = '';
+      let customChords = [
+        { symbol: 'CΔ9(#11)', name: 'Lídio aberto (Personalizado)', notes: [48, 55, 59, 62, 66], degrees: ['1', '5', '7M', '9', '♯11'], isCustom: true }
+      ];
+      let customBuilderNotes = [48, 52, 55, 59, 66]; // C3, E3, G3, B3, F#4
+      let inspectedChordOverride = null; // when clicking from dictionary
+
+      // Helper: Parse chord symbol -> { rootSemitone, rootName, quality }
+      function parseChord(symbol) {
+        if (!symbol || symbol === '%') return null;
+        const customMatch = customChords.find(c => c.symbol.toLowerCase() === symbol.toLowerCase());
+        if (customMatch) {
+          return {
+            symbol: customMatch.symbol,
+            name: customMatch.name,
+            rootSemitone: customMatch.notes[0] % 12,
+            notes: customMatch.notes,
+            degrees: customMatch.degrees,
+            isCustom: true
+          };
+        }
+        const m = symbol.match(/^([A-G][#b♯♭]?)(.*)$/);
+        if (!m) return null;
+        const rawRoot = m[1].replace('♯', '#').replace('♭', 'b');
+        const suffix = m[2].replace('♯', '#').replace('b', '♭');
+        const rootSemitone = SEMITONE_MAP[rawRoot];
+        if (rootSemitone === undefined) return null;
+
+        let quality = CHORD_QUALITIES.find(q => q.suffix === suffix);
+        if (!quality) {
+          // Fallback matching
+          if (suffix.startsWith('m7♭5') || suffix.startsWith('ø')) quality = CHORD_QUALITIES.find(q => q.suffix === 'ø7');
+          else if (suffix.startsWith('maj7') || suffix.startsWith('7M')) quality = CHORD_QUALITIES.find(q => q.suffix === 'Δ7');
+          else if (suffix.startsWith('m7')) quality = CHORD_QUALITIES.find(q => q.suffix === '-7');
+          else if (suffix.startsWith('m')) quality = CHORD_QUALITIES.find(q => q.suffix === '-');
+          else quality = CHORD_QUALITIES[0];
+        }
+
+        const baseMidi = 48 + rootSemitone; // Octave 3
+        const baseNotes = quality.intervals.map(iv => baseMidi + iv);
+        return {
+          symbol: symbol,
+          name: `${DISPLAY_NOTE_NAMES[rawRoot] || rawRoot} ${quality.name.toLowerCase()}`,
+          rootSemitone: rootSemitone,
+          notes: baseNotes,
+          degrees: quality.degrees,
+          isCustom: false
+        };
+      }
+
+      function applyInversion(notes, degrees, invIdx) {
+        if (!notes || notes.length === 0) return { notes: [], degrees: [] };
+        const n = [...notes];
+        const d = [...degrees];
+        const count = invIdx % n.length;
+        for (let i = 0; i < count; i++) {
+          const shifted = n.shift() + 12;
+          n.push(shifted <= 71 ? shifted : shifted - 12);
+          d.push(d.shift());
+        }
+        // Keep within C3 (48) - B4 (71)
+        const clamped = n.map(midi => {
+          while (midi > 71) midi -= 12;
+          while (midi < 48) midi += 12;
+          return midi;
+        });
+        return { notes: clamped, degrees: d };
+      }
+
+      function transposeSymbol(symbol, semitones) {
+        if (!symbol || symbol === '%' || semitones === 0) return symbol;
+        const m = symbol.match(/^([A-G][#b♯♭]?)(.*)$/);
+        if (!m) return symbol;
+        const rawRoot = m[1].replace('♯', '#').replace('♭', 'b');
+        const idx = SEMITONE_MAP[rawRoot];
+        if (idx === undefined) return symbol;
+        const newIdx = (idx + semitones + 120) % 12;
+        return NOTE_NAMES[newIdx] + m[2];
+      }
+
+      function midiToName(midi) {
+        const name = NOTE_NAMES[midi % 12];
+        const oct = Math.floor(midi / 12) - 1;
+        return `${name}${oct}`;
+      }
+
+      // Gentle Web Audio synth for chord & key preview
+      function playNotes(midiNotes) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          midiNotes.forEach((midi, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(440 * Math.pow(2, (midi - 69) / 12), now);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.12 / Math.max(1, midiNotes.length * 0.5), now + idx * 0.025 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.025 + 0.9);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.025);
+            osc.stop(now + idx * 0.025 + 0.95);
+          });
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('studio-toast');
+        document.getElementById('studio-toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2200);
+      }
+
+      // Render Lead Sheet 4-Column Bar Grid
+      function renderChordGrid() {
+        const grid = document.getElementById('chord-grid');
+        grid.innerHTML = '';
+
+        currentSong.bars.forEach((bar, barIdx) => {
+          const cell = document.createElement('div');
+          const isSelectedBar = barIdx === selectedBarIdx;
+
+          // Bar cell container with barline styling
+          let borderClasses = 'relative min-h-16 px-gutter-sm py-gutter-sm flex items-center justify-between transition-colors duration-state-change ';
+          borderClasses += bar.barlineLeft === '|:' ? 'border-l-4 border-double border-light-on-surface ' :
+                           bar.barlineLeft === '||' ? 'border-l-4 border-double border-light-on-surface ' :
+                           'border-l border-light-on-surface ';
+
+          if (bar.barlineRight === ':|') {
+            borderClasses += 'border-r-4 border-double border-light-on-surface ';
+          } else if (bar.barlineRight === '|' || bar.barlineRight === '||') {
+            borderClasses += 'border-r border-light-on-surface ';
+          }
+
+          if (bar.ending) {
+            borderClasses += 'border-t border-light-on-surface ';
+          }
+
+          if (isSelectedBar) {
+            borderClasses += 'bg-light-primary text-light-on-primary rounded-sm ';
+          } else {
+            borderClasses += 'hover:bg-light-surface-container-low cursor-pointer ';
+          }
+
+          cell.className = borderClasses;
+          cell.setAttribute('role', 'gridcell');
+          cell.setAttribute('tabindex', '0');
+
+          // Top badges (Section / Repeat / Ending)
+          if (bar.section) {
+            const secBadge = document.createElement('span');
+            secBadge.className = 'absolute -top-3 left-1 px-1.5 py-0.5 rounded-sm bg-light-on-surface text-light-surface-container-lowest font-label text-label-sm leading-none';
+            secBadge.textContent = bar.section;
+            cell.appendChild(secBadge);
+          }
+          if (bar.repeatLabel) {
+            const repBadge = document.createElement('span');
+            repBadge.className = 'absolute -top-3 left-10 px-1.5 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm leading-none';
+            repBadge.textContent = bar.repeatLabel;
+            cell.appendChild(repBadge);
+          }
+          if (bar.ending) {
+            const endBadge = document.createElement('span');
+            endBadge.className = `absolute top-0.5 left-1.5 font-mono text-mono-sm leading-none ${isSelectedBar ? 'text-light-on-primary' : 'text-light-on-surface-variant'}`;
+            endBadge.textContent = bar.ending;
+            cell.appendChild(endBadge);
+          }
+          if (bar.timeSig) {
+            const ts = document.createElement('span');
+            ts.className = `font-mono text-mono-sm mr-1 font-bold leading-tight ${isSelectedBar ? 'text-light-on-primary' : 'text-light-on-surface'}`;
+            ts.textContent = bar.timeSig;
+            cell.appendChild(ts);
+          }
+
+          // Repeat dots visual cue
+          if (bar.barlineLeft === '|:') {
+            const dots = document.createElement('span');
+            dots.className = `font-mono text-mono-md mr-1 ${isSelectedBar ? 'text-light-on-primary' : 'text-light-on-surface'}`;
+            dots.textContent = ':';
+            cell.appendChild(dots);
+          }
+
+          // Chords inside bar (1-4 chords, adaptive 2x2 grid & col-span-2 for long extensions)
+          const totalChars = bar.chords.join('').length;
+          if (bar.chords.length >= 3 && totalChars > 18) {
+            cell.className += ' sm:col-span-2 ';
+          }
+
+          const chordsWrap = document.createElement('div');
+          chordsWrap.className = bar.chords.length >= 3
+            ? 'flex-1 grid grid-cols-2 items-center justify-items-center gap-x-gutter-xs gap-y-0.5'
+            : 'flex-1 flex flex-wrap items-center justify-around gap-gutter-xs';
+
+          bar.chords.forEach((rawChord, subIdx) => {
+            const displayChord = transposeSymbol(rawChord, transposeOffset);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const isSubSelected = isSelectedBar && subIdx === selectedChordSubIdx;
+            const sizeCls = bar.chords.length >= 3
+              ? 'text-body-sm font-semibold leading-tight'
+              : (bar.chords.length === 2 ? 'text-title-md' : 'text-headline-md');
+            btn.className = `px-1 py-0.5 rounded-sm font-title transition-colors ${sizeCls} ${
+              isSelectedBar
+                ? (isSubSelected ? 'bg-light-on-primary text-light-primary font-bold' : 'text-light-on-primary hover:underline')
+                : 'text-light-on-surface hover:text-light-primary'
+            }`;
+            btn.textContent = displayChord;
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              inspectedChordOverride = null;
+              selectedBarIdx = barIdx;
+              selectedChordSubIdx = subIdx;
+              selectedInversion = 0;
+              syncBarEditorInputs();
+              renderChordGrid();
+              renderPianoInspector();
+            });
+            chordsWrap.appendChild(btn);
+          });
+
+          cell.appendChild(chordsWrap);
+
+          if (bar.barlineRight === ':|') {
+            const dotsR = document.createElement('span');
+            dotsR.className = `font-mono text-mono-md ml-1 ${isSelectedBar ? 'text-light-on-primary' : 'text-light-on-surface'}`;
+            dotsR.textContent = ':';
+            cell.appendChild(dotsR);
+          }
+
+          cell.addEventListener('click', () => {
+            inspectedChordOverride = null;
+            selectedBarIdx = barIdx;
+            selectedChordSubIdx = 0;
+            selectedInversion = 0;
+            syncBarEditorInputs();
+            renderChordGrid();
+            renderPianoInspector();
+          });
+
+          grid.appendChild(cell);
+        });
+
+        document.getElementById('sheet-bar-count').textContent = `${currentSong.bars.length} compassos`;
+        document.getElementById('sheet-title').textContent = currentSong.title;
+        document.getElementById('sheet-style').textContent = `No estilo de: ${currentSong.style}`;
+        const transposedKey = transposeSymbol(currentSong.key, transposeOffset);
+        document.getElementById('song-key-badge').textContent = transposedKey;
+        document.getElementById('sheet-meta-key').textContent = `Tom ${transposedKey}`;
+        document.getElementById('sheet-meta-bpm').textContent = `${currentSong.bpm} BPM`;
+        document.getElementById('sheet-meta-timesig').textContent = currentSong.timeSig;
+      }
+
+      function syncBarEditorInputs() {
+        const bar = currentSong.bars[selectedBarIdx];
+        if (!bar) return;
+        const transposedChords = bar.chords.map(c => transposeSymbol(c, transposeOffset));
+        document.getElementById('active-bar-label').textContent = `#${selectedBarIdx + 1} · ${transposedChords.join(' ')}`;
+        document.getElementById('bar-chord-input').value = transposedChords.join(' ');
+      }
+
+      // Render Piano Inspector & 2-Octave Keyboard
+      function renderPianoInspector() {
+        let targetSymbol = inspectedChordOverride;
+        if (!targetSymbol) {
+          const bar = currentSong.bars[selectedBarIdx];
+          let raw = bar ? (bar.chords[selectedChordSubIdx] || bar.chords[0]) : 'C6';
+          if (raw === '%' && selectedBarIdx > 0) {
+            raw = currentSong.bars[selectedBarIdx - 1].chords[0];
+          }
+          targetSymbol = transposeSymbol(raw, transposeOffset);
+        }
+
+        const parsed = activeTab === 'custom'
+          ? {
+              symbol: document.getElementById('custom-chord-symbol').value.trim() || 'Acorde Personalizado',
+              name: document.getElementById('custom-chord-desc').value.trim() || 'Montagem livre no teclado',
+              rootSemitone: customBuilderNotes.length ? customBuilderNotes[0] % 12 : 0,
+              notes: [...customBuilderNotes],
+              degrees: customBuilderNotes.map((_, i) => i === 0 ? '1' : `${i + 1}`),
+              isCustom: true
+            }
+          : parseChord(targetSymbol) || parseChord('C6');
+
+        document.getElementById('piano-chord-symbol').textContent = parsed.symbol;
+        document.getElementById('piano-chord-name').textContent = parsed.name;
+        const customBadge = document.getElementById('piano-custom-badge');
+        if (parsed.isCustom) customBadge.classList.remove('hidden');
+        else customBadge.classList.add('hidden');
+
+        const voiced = activeTab === 'custom'
+          ? { notes: parsed.notes, degrees: parsed.degrees }
+          : applyInversion(parsed.notes, parsed.degrees, selectedInversion);
+
+        document.getElementById('piano-notes-list').textContent =
+          voiced.notes.length ? voiced.notes.map(m => NOTE_NAMES[m % 12]).join(' · ') : 'Nenhuma tecla';
+        document.getElementById('piano-intervals-list').textContent =
+          voiced.degrees.length ? voiced.degrees.join(' · ') : '—';
+
+        // Voicing / Inversion Chips
+        const voicingChips = document.getElementById('voicing-chips');
+        voicingChips.innerHTML = '';
+        const invLabels = ['Fundamental', '1ª Inversão', '2ª Inversão', '3ª Inversão'];
+        const maxInv = activeTab === 'custom' ? 1 : Math.min(4, parsed.notes.length);
+        for (let i = 0; i < maxInv; i++) {
+          const isSelected = selectedInversion === i;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.setAttribute('data-component-id', isSelected ? 'chip-filter-selected' : 'chip-action');
+          chip.setAttribute('data-component-type', 'chip');
+          chip.setAttribute('data-component-variant', isSelected ? 'filter' : 'action');
+          chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          chip.className = `inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm border transition-colors duration-state-change ${
+            isSelected
+              ? 'bg-light-primary text-light-on-primary border-light-primary'
+              : 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant hover:bg-light-surface-container'
+          }`;
+          chip.textContent = invLabels[i] || `${i}ª Inversão`;
+          chip.addEventListener('click', () => {
+            selectedInversion = i;
+            renderPianoInspector();
+            playNotes(applyInversion(parsed.notes, parsed.degrees, selectedInversion).notes);
+          });
+          voicingChips.appendChild(chip);
+        }
+
+        // Render 2-Octave Piano (C3=48 to B4=71 -> 14 white keys, 10 black keys)
+        const keyboard = document.getElementById('piano-keyboard');
+        keyboard.innerHTML = '';
+
+        const WHITE_SEMITONES = [0, 2, 4, 5, 7, 9, 11];
+        const BLACK_OFFSETS = { 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 }; // semitone -> white key index in octave
+        const activeNotesSet = new Set(voiced.notes);
+        const rootMidi = voiced.notes[0];
+
+        // White keys container
+        const whiteRow = document.createElement('div');
+        whiteRow.className = 'flex w-full h-full';
+
+        for (let oct = 0; oct < 2; oct++) {
+          WHITE_SEMITONES.forEach(semi => {
+            const midi = 48 + oct * 12 + semi;
+            const isActive = activeNotesSet.has(midi);
+            const isRoot = isActive && (midi % 12 === parsed.rootSemitone);
+            const keyBtn = document.createElement('button');
+            keyBtn.type = 'button';
+            keyBtn.setAttribute('aria-label', midiToName(midi));
+            keyBtn.className = `flex-1 h-full border-r border-light-outline-variant last:border-r-0 flex flex-col items-center justify-end pb-gutter-xs transition-colors duration-state-change ${
+              isActive
+                ? (isRoot ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-primary text-light-on-primary')
+                : 'bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low'
+            }`;
+            const label = document.createElement('span');
+            label.className = 'font-mono text-mono-sm leading-none';
+            label.textContent = isActive ? NOTE_NAMES[semi] : (semi === 0 ? `C${oct + 3}` : '');
+            keyBtn.appendChild(label);
+
+            keyBtn.addEventListener('click', () => handlePianoKeyClick(midi));
+            whiteRow.appendChild(keyBtn);
+          });
+        }
+        keyboard.appendChild(whiteRow);
+
+        // Black keys overlay
+        for (let oct = 0; oct < 2; oct++) {
+          Object.entries(BLACK_OFFSETS).forEach(([semiStr, whiteIdx]) => {
+            const semi = Number(semiStr);
+            const midi = 48 + oct * 12 + semi;
+            const isActive = activeNotesSet.has(midi);
+            const isRoot = isActive && (midi % 12 === parsed.rootSemitone);
+            const totalWhiteIdx = oct * 7 + whiteIdx;
+            const leftPct = ((totalWhiteIdx + 0.68) / 14) * 100;
+            const widthPct = (0.64 / 14) * 100;
+
+            const blackBtn = document.createElement('button');
+            blackBtn.type = 'button';
+            blackBtn.setAttribute('aria-label', midiToName(midi));
+            blackBtn.style.left = `${leftPct}%`;
+            blackBtn.style.width = `${widthPct}%`;
+            blackBtn.className = `absolute top-0 h-22 z-10 rounded-b-sm border border-light-on-surface flex flex-col items-center justify-end pb-1 transition-colors duration-state-change ${
+              isActive
+                ? (isRoot ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-primary text-light-on-primary')
+                : 'bg-light-on-surface text-light-surface-container-lowest hover:bg-light-on-surface-variant'
+            }`;
+            blackBtn.style.height = '58%';
+
+            if (isActive) {
+              const lbl = document.createElement('span');
+              lbl.className = 'font-mono text-mono-sm leading-none';
+              lbl.textContent = NOTE_NAMES[semi].replace('#', '♯');
+              blackBtn.appendChild(lbl);
+            }
+            blackBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              handlePianoKeyClick(midi);
+            });
+            keyboard.appendChild(blackBtn);
+          });
+        }
+
+        document.getElementById('play-chord-btn').onclick = () => playNotes(voiced.notes);
+      }
+
+      function handlePianoKeyClick(midi) {
+        playNotes([midi]);
+        if (activeTab === 'custom') {
+          const idx = customBuilderNotes.indexOf(midi);
+          if (idx >= 0) customBuilderNotes.splice(idx, 1);
+          else customBuilderNotes.push(midi);
+          customBuilderNotes.sort((a, b) => a - b);
+          renderCustomNotesChips();
+          renderPianoInspector();
+        }
+      }
+
+      // Render Dictionary
+      function renderDictionary() {
+        // Roots
+        const rootsEl = document.getElementById('dict-roots');
+        rootsEl.innerHTML = '';
+        NOTE_NAMES.forEach(r => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSel = r === dictRoot;
+          btn.className = `py-gutter-xs rounded-sm font-mono text-mono-sm border transition-colors ${
+            isSel
+              ? 'bg-light-primary text-light-on-primary border-light-primary'
+              : 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant hover:bg-light-surface-container'
+          }`;
+          btn.textContent = DISPLAY_NOTE_NAMES[r] || r;
+          btn.addEventListener('click', () => {
+            dictRoot = r;
+            renderDictionary();
+          });
+          rootsEl.appendChild(btn);
+        });
+
+        // Categories
+        const cats = ['Todos', 'Maiores', 'Menores', 'Dominantes', 'Alterados', 'Diminutos', 'Personalizados'];
+        const catsEl = document.getElementById('dict-categories');
+        catsEl.innerHTML = '';
+        cats.forEach(c => {
+          const isSel = c === dictCategory;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = `px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm border transition-colors ${
+            isSel
+              ? 'bg-light-primary text-light-on-primary border-light-primary'
+              : 'bg-light-surface-container-low text-light-on-surface-variant border-light-outline-variant hover:bg-light-surface-container'
+          }`;
+          chip.textContent = c;
+          chip.addEventListener('click', () => {
+            dictCategory = c;
+            renderDictionary();
+          });
+          catsEl.appendChild(chip);
+        });
+
+        // Chord Grid
+        const grid = document.getElementById('dict-grid');
+        grid.innerHTML = '';
+
+        let items = [];
+        if (dictCategory !== 'Personalizados') {
+          CHORD_QUALITIES.forEach(q => {
+            if (dictCategory !== 'Todos' && q.cat !== dictCategory) return;
+            const sym = dictRoot + q.suffix;
+            items.push({ symbol: sym, name: q.name, cat: q.cat, isCustom: false });
+          });
+        }
+        if (dictCategory === 'Todos' || dictCategory === 'Personalizados') {
+          customChords.forEach(cc => {
+            items.unshift({ symbol: cc.symbol, name: cc.name, cat: 'Personalizado', isCustom: true });
+          });
+        }
+
+        if (dictSearchQuery) {
+          const q = dictSearchQuery.toLowerCase();
+          items = items.filter(it => it.symbol.toLowerCase().includes(q) || it.name.toLowerCase().includes(q));
+        }
+
+        items.forEach(item => {
+          const card = document.createElement('div');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('data-component-id', 'card-interactive-2');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'interactive');
+          card.className = 'p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container cursor-pointer flex flex-col justify-between gap-gutter-xs transition-colors';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-gutter-xs';
+          const title = document.createElement('span');
+          title.className = 'font-title text-title-md text-light-on-surface';
+          title.textContent = item.symbol;
+          top.appendChild(title);
+
+          if (item.isCustom) {
+            const dot = document.createElement('span');
+            dot.className = 'w-2 h-2 rounded-full bg-light-secondary';
+            dot.title = 'Acorde personalizado';
+            top.appendChild(dot);
+          }
+
+          const sub = document.createElement('p');
+          sub.className = 'font-body text-body-sm text-light-on-surface-variant line-clamp-1';
+          sub.textContent = item.name;
+
+          const insertBtn = document.createElement('button');
+          insertBtn.type = 'button';
+          insertBtn.className = 'mt-gutter-xs w-full py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors';
+          insertBtn.textContent = 'Inserir no compasso';
+          insertBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const bar = currentSong.bars[selectedBarIdx];
+            if (bar) {
+              bar.chords[selectedChordSubIdx] = transposeSymbol(item.symbol, -transposeOffset);
+              inspectedChordOverride = null;
+              syncBarEditorInputs();
+              renderChordGrid();
+              renderPianoInspector();
+              showToast(`${item.symbol} inserido no compasso #${selectedBarIdx + 1}`);
+            }
+          });
+
+          card.appendChild(top);
+          card.appendChild(sub);
+          card.appendChild(insertBtn);
+
+          card.addEventListener('click', () => {
+            inspectedChordOverride = item.symbol;
+            selectedInversion = 0;
+            renderPianoInspector();
+            const parsed = parseChord(item.symbol);
+            if (parsed) playNotes(parsed.notes);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      function renderCustomNotesChips() {
+        const wrap = document.getElementById('custom-notes-chips');
+        wrap.innerHTML = '';
+        if (customBuilderNotes.length === 0) {
+          const empty = document.createElement('span');
+          empty.className = 'font-body text-body-sm text-light-on-surface-variant px-gutter-xs';
+          empty.textContent = 'Nenhuma tecla selecionada — clique no piano acima.';
+          wrap.appendChild(empty);
+          return;
+        }
+        customBuilderNotes.forEach(midi => {
+          const chip = document.createElement('span');
+          chip.setAttribute('data-component-id', 'chip-input');
+          chip.setAttribute('data-component-type', 'chip');
+          chip.setAttribute('data-component-variant', 'input');
+          chip.className = 'inline-flex items-center gap-gutter-xs pl-gutter-sm pr-1 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm';
+
+          const lbl = document.createElement('span');
+          lbl.textContent = midiToName(midi);
+          chip.appendChild(lbl);
+
+          const rem = document.createElement('button');
+          rem.type = 'button';
+          rem.setAttribute('aria-label', `Remover ${midiToName(midi)}`);
+          rem.className = 'inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-high p-0.5';
+          rem.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>';
+          rem.addEventListener('click', () => {
+            customBuilderNotes = customBuilderNotes.filter(n => n !== midi);
+            renderCustomNotesChips();
+            renderPianoInspector();
+          });
+          chip.appendChild(rem);
+          wrap.appendChild(chip);
+        });
+      }
+
+      // Tabs switching
+      const tabDict = document.getElementById('tab-dictionary');
+      const tabCustom = document.getElementById('tab-custom');
+      const panelDict = document.getElementById('panel-dictionary');
+      const panelCustom = document.getElementById('panel-custom');
+
+      function switchTab(tab) {
+        activeTab = tab;
+        const isDict = tab === 'dictionary';
+        tabDict.setAttribute('aria-selected', isDict ? 'true' : 'false');
+        tabDict.tabIndex = isDict ? 0 : -1;
+        tabDict.className = `flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg transition-colors duration-state-change ${
+          isDict ? 'bg-light-surface-container-lowest text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface'
+        }`;
+
+        tabCustom.setAttribute('aria-selected', !isDict ? 'true' : 'false');
+        tabCustom.tabIndex = !isDict ? 0 : -1;
+        tabCustom.className = `flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg transition-colors duration-state-change ${
+          !isDict ? 'bg-light-surface-container-lowest text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface'
+        }`;
+
+        panelDict.hidden = !isDict;
+        panelCustom.hidden = isDict;
+        document.getElementById('piano-mode-hint').textContent = isDict
+          ? 'Toque nas teclas para ouvir'
+          : 'Clique nas teclas para montar seu acorde';
+        renderPianoInspector();
+      }
+
+      tabDict.addEventListener('click', () => switchTab('dictionary'));
+      tabCustom.addEventListener('click', () => switchTab('custom'));
+
+      // Wire Song & Toolbar Events
+      document.getElementById('song-select').addEventListener('change', (e) => {
+        stopPractice();
+        currentSongId = e.target.value;
+        currentSong = JSON.parse(JSON.stringify(SONGS[currentSongId]));
+        transposeOffset = 0;
+        selectedBarIdx = 0;
+        selectedChordSubIdx = 0;
+        inspectedChordOverride = null;
+        document.getElementById('bpm-input').value = currentSong.bpm;
+        document.getElementById('time-sig-select').value = currentSong.timeSig;
+        syncBarEditorInputs();
+        renderChordGrid();
+        renderPianoInspector();
+        renderMetronomeBeats();
+      });
+
+      document.getElementById('transpose-up').addEventListener('click', () => {
+        transposeOffset += 1;
+        syncBarEditorInputs();
+        renderChordGrid();
+        renderPianoInspector();
+      });
+
+      document.getElementById('transpose-down').addEventListener('click', () => {
+        transposeOffset -= 1;
+        syncBarEditorInputs();
+        renderChordGrid();
+        renderPianoInspector();
+      });
+
+      document.getElementById('bpm-input').addEventListener('input', (e) => {
+        currentSong.bpm = Number(e.target.value) || 80;
+        document.getElementById('sheet-meta-bpm').textContent = `${currentSong.bpm} BPM`;
+      });
+
+      document.getElementById('time-sig-select').addEventListener('change', (e) => {
+        currentSong.timeSig = e.target.value;
+        if (currentSong.bars[0]) currentSong.bars[0].timeSig = e.target.value;
+        renderChordGrid();
+      });
+
+      document.getElementById('apply-bar-chord-btn').addEventListener('click', () => {
+        const rawVal = document.getElementById('bar-chord-input').value.trim();
+        if (!rawVal) return;
+        const parts = rawVal.split(/\s+/).slice(0, 2).map(p => transposeSymbol(p, -transposeOffset));
+        currentSong.bars[selectedBarIdx].chords = parts;
+        selectedChordSubIdx = 0;
+        inspectedChordOverride = null;
+        syncBarEditorInputs();
+        renderChordGrid();
+        renderPianoInspector();
+      });
+
+      document.querySelector('[data-action="insert-bar"]').addEventListener('click', () => {
+        currentSong.bars.splice(selectedBarIdx + 1, 0, { chords: ['CΔ7'], barlineLeft: '|', barlineRight: '|' });
+        selectedBarIdx += 1;
+        syncBarEditorInputs();
+        renderChordGrid();
+        renderPianoInspector();
+      });
+
+      document.querySelector('[data-action="toggle-repeat-sign"]').addEventListener('click', () => {
+        currentSong.bars[selectedBarIdx].chords = ['%'];
+        syncBarEditorInputs();
+        renderChordGrid();
+        renderPianoInspector();
+      });
+
+      document.querySelector('[data-action="split-bar"]').addEventListener('click', () => {
+        const bar = currentSong.bars[selectedBarIdx];
+        if (bar.chords.length === 1) {
+          bar.chords = [bar.chords[0], 'G7'];
+        } else {
+          bar.chords = [bar.chords[0]];
+        }
+        selectedChordSubIdx = 0;
+        syncBarEditorInputs();
+        renderChordGrid();
+        renderPianoInspector();
+      });
+
+      document.querySelectorAll('[data-section]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = btn.getAttribute('data-section');
+          const bar = currentSong.bars[selectedBarIdx];
+          bar.section = bar.section === sec ? undefined : sec;
+          renderChordGrid();
+        });
+      });
+
+      document.querySelectorAll('[data-barline]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const bl = btn.getAttribute('data-barline');
+          const bar = currentSong.bars[selectedBarIdx];
+          if (bl === 'start-repeat') bar.barlineLeft = bar.barlineLeft === '|:' ? '|' : '|:';
+          if (bl === 'end-repeat') bar.barlineRight = bar.barlineRight === ':|' ? '|' : ':|';
+          renderChordGrid();
+        });
+      });
+
+      document.querySelectorAll('[data-ending]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ed = btn.getAttribute('data-ending');
+          const bar = currentSong.bars[selectedBarIdx];
+          bar.ending = bar.ending === ed ? undefined : ed;
+          renderChordGrid();
+        });
+      });
+
+      document.getElementById('dict-search').addEventListener('input', (e) => {
+        dictSearchQuery = e.target.value;
+        renderDictionary();
+      });
+
+      document.getElementById('clear-custom-notes-btn').addEventListener('click', () => {
+        customBuilderNotes = [];
+        renderCustomNotesChips();
+        renderPianoInspector();
+      });
+
+      document.getElementById('save-custom-chord-btn').addEventListener('click', () => {
+        const sym = document.getElementById('custom-chord-symbol').value.trim();
+        const desc = document.getElementById('custom-chord-desc').value.trim() || 'Acorde personalizado';
+        if (!sym || customBuilderNotes.length === 0) {
+          showToast('Informe o símbolo e selecione teclas no piano.');
+          return;
+        }
+        customChords.unshift({
+          symbol: sym,
+          name: desc,
+          notes: [...customBuilderNotes],
+          degrees: customBuilderNotes.map((_, i) => i === 0 ? '1' : `${i + 1}`),
+          isCustom: true
+        });
+        dictCategory = 'Personalizados';
+        renderDictionary();
+        switchTab('dictionary');
+        inspectedChordOverride = sym;
+        renderPianoInspector();
+        showToast(`Acorde ${sym} salvo no dicionário!`);
+      });
+
+      document.getElementById('save-chart-btn').addEventListener('click', () => {
+        currentSong.title = document.getElementById('sheet-title').textContent.trim() || 'Sem título';
+        showToast(`Cifra "${currentSong.title}" salva!`);
+      });
+
+      // Practice / Continuous Playback & Metronome Engine
+      let isPlaying = false;
+      let currentBeat = -1;
+      let metronomeEnabled = true;
+      let accompEnabled = true;
+      let loopEnabled = false;
+      let practiceTimer = null;
+
+      function getBeatsPerBar() {
+        const num = parseInt((currentSong.timeSig || '4/4').split('/')[0], 10);
+        return isNaN(num) ? 4 : num;
+      }
+
+      function renderMetronomeBeats() {
+        const container = document.getElementById('metronome-beats');
+        if (!container) return;
+        const beats = getBeatsPerBar();
+        container.innerHTML = '';
+        for (let i = 0; i < beats; i++) {
+          const dot = document.createElement('span');
+          const isCurrent = isPlaying && currentBeat === i;
+          dot.className = `inline-flex items-center justify-center w-6 h-6 rounded-full font-mono text-mono-sm tabular-nums transition-colors duration-state-change ${
+            isCurrent
+              ? (i === 0 ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-primary text-light-on-primary')
+              : 'bg-light-surface-container text-light-on-surface-variant'
+          }`;
+          dot.textContent = String(i + 1);
+          container.appendChild(dot);
+        }
+      }
+
+      function playMetronomeClick(isDownbeat) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(isDownbeat ? 1050 : 760, now);
+          gain.gain.setValueAtTime(isDownbeat ? 0.14 : 0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } catch (e) {}
+      }
+
+      function triggerCurrentChordAudio() {
+        const bar = currentSong.bars[selectedBarIdx];
+        if (!bar) return;
+        let raw = bar.chords[selectedChordSubIdx] || bar.chords[0];
+        if (raw === '%' && selectedBarIdx > 0) raw = currentSong.bars[selectedBarIdx - 1].chords[0];
+        const sym = transposeSymbol(raw, transposeOffset);
+        const parsed = parseChord(sym);
+        if (parsed) {
+          const voiced = applyInversion(parsed.notes, parsed.degrees, selectedInversion);
+          playNotes(voiced.notes);
+        }
+      }
+
+      function stepPractice() {
+        const beats = getBeatsPerBar();
+        currentBeat += 1;
+
+        if (currentBeat >= beats) {
+          currentBeat = 0;
+          if (selectedBarIdx + 1 < currentSong.bars.length) {
+            selectedBarIdx += 1;
+          } else if (loopEnabled) {
+            selectedBarIdx = 0;
+          } else {
+            stopPractice();
+            return;
+          }
+          selectedChordSubIdx = 0;
+          inspectedChordOverride = null;
+          syncBarEditorInputs();
+          renderChordGrid();
+          renderPianoInspector();
+          if (accompEnabled) triggerCurrentChordAudio();
+        } else {
+          // Handle multi-chord bars (2, 3, or 4 chords) across beats
+          const bar = currentSong.bars[selectedBarIdx];
+          if (bar && bar.chords.length > 1) {
+            const targetSub = Math.min(bar.chords.length - 1, Math.floor((currentBeat / beats) * bar.chords.length));
+            if (targetSub !== selectedChordSubIdx) {
+              selectedChordSubIdx = targetSub;
+              inspectedChordOverride = null;
+              renderChordGrid();
+              renderPianoInspector();
+              if (accompEnabled) triggerCurrentChordAudio();
+            }
+          } else if (currentBeat === 0) {
+            if (accompEnabled) triggerCurrentChordAudio();
+          }
+        }
+
+        if (metronomeEnabled) playMetronomeClick(currentBeat === 0);
+        renderMetronomeBeats();
+      }
+
+      function startPractice() {
+        if (isPlaying) return;
+        isPlaying = true;
+        currentBeat = -1;
+        document.getElementById('practice-play-icon').textContent = 'pause';
+        document.getElementById('practice-play-label').textContent = 'Pausar';
+        const intervalMs = Math.max(250, Math.round(60000 / (currentSong.bpm || 80)));
+        stepPractice();
+        practiceTimer = setInterval(stepPractice, intervalMs);
+      }
+
+      function pausePractice() {
+        isPlaying = false;
+        if (practiceTimer) {
+          clearInterval(practiceTimer);
+          practiceTimer = null;
+        }
+        document.getElementById('practice-play-icon').textContent = 'play_arrow';
+        document.getElementById('practice-play-label').textContent = 'Praticar';
+        renderMetronomeBeats();
+      }
+
+      function stopPractice() {
+        pausePractice();
+        currentBeat = -1;
+        selectedBarIdx = 0;
+        selectedChordSubIdx = 0;
+        syncBarEditorInputs();
+        renderChordGrid();
+        renderPianoInspector();
+        renderMetronomeBeats();
+      }
+
+      document.getElementById('practice-play-btn').addEventListener('click', () => {
+        if (isPlaying) pausePractice();
+        else startPractice();
+      });
+
+      document.getElementById('practice-stop-btn').addEventListener('click', stopPractice);
+
+      function updatePracticeToggleStyle(btn, active) {
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm border transition-colors duration-state-change ${
+          active
+            ? 'bg-light-primary text-light-on-primary border-light-primary'
+            : 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant hover:bg-light-surface-container'
+        }`;
+      }
+
+      document.getElementById('toggle-metronome-btn').addEventListener('click', (e) => {
+        metronomeEnabled = !metronomeEnabled;
+        updatePracticeToggleStyle(e.currentTarget, metronomeEnabled);
+      });
+
+      document.getElementById('toggle-accomp-btn').addEventListener('click', (e) => {
+        accompEnabled = !accompEnabled;
+        updatePracticeToggleStyle(e.currentTarget, accompEnabled);
+      });
+
+      document.getElementById('toggle-loop-btn').addEventListener('click', (e) => {
+        loopEnabled = !loopEnabled;
+        updatePracticeToggleStyle(e.currentTarget, loopEnabled);
+      });
+
+      document.getElementById('time-sig-select').addEventListener('change', () => {
+        renderMetronomeBeats();
+      });
+
+      // Share & Export PDF Modal
+      const shareModal = document.getElementById('share-export-modal');
+
+      function updateShareExportPreview() {
+        const title = document.getElementById('sheet-title').textContent.trim() || currentSong.title;
+        const key = transposeSymbol(currentSong.key, transposeOffset);
+        const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cifra';
+        const perm = document.getElementById('share-permission-select').value;
+        document.getElementById('share-link-input').value = `https://cadencia.app/cifra/${slug}?tom=${encodeURIComponent(key)}&modo=${perm}`;
+
+        const paper = document.getElementById('pdf-paper-select').value;
+        const orient = document.getElementById('pdf-orient-select').value;
+        const withPiano = document.getElementById('pdf-include-piano').checked;
+        document.getElementById('pdf-preview-title').textContent = `${title} — Tom ${key}`;
+        document.getElementById('pdf-preview-meta').textContent = `${paper} · ${orient} · ${currentSong.bars.length} compassos${withPiano ? ' · com shapes' : ''}`;
+      }
+
+      function openShareModal() {
+        updateShareExportPreview();
+        shareModal.hidden = false;
+        shareModal.classList.remove('hidden');
+        shareModal.classList.add('flex');
+      }
+
+      function closeShareModal() {
+        shareModal.hidden = true;
+        shareModal.classList.add('hidden');
+        shareModal.classList.remove('flex');
+      }
+
+      document.getElementById('share-export-btn').addEventListener('click', openShareModal);
+      document.getElementById('close-share-modal-btn').addEventListener('click', closeShareModal);
+      document.getElementById('cancel-share-modal-btn').addEventListener('click', closeShareModal);
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) closeShareModal();
+      });
+
+      ['share-permission-select', 'pdf-paper-select', 'pdf-orient-select', 'pdf-include-piano', 'pdf-include-meta'].forEach(id => {
+        document.getElementById(id).addEventListener('change', updateShareExportPreview);
+      });
+
+      document.getElementById('copy-share-link-btn').addEventListener('click', () => {
+        const url = document.getElementById('share-link-input').value;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url);
+          }
+        } catch (e) {}
+        showToast('Link da cifra copiado!');
+      });
+
+      document.getElementById('confirm-export-pdf-btn').addEventListener('click', () => {
+        const title = document.getElementById('sheet-title').textContent.trim() || currentSong.title;
+        const key = transposeSymbol(currentSong.key, transposeOffset);
+        closeShareModal();
+        showToast(`PDF "${title} (Tom ${key}).pdf" gerado!`);
+      });
+
+      // Init
+      syncBarEditorInputs();
+      renderChordGrid();
+      renderPianoInspector();
+      renderDictionary();
+      renderCustomNotesChips();
+      renderMetronomeBeats();
+    })();
+  </script>
+
+
+</body></html>

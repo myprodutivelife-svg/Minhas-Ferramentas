@@ -1,0 +1,729 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadência — Prática Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005147',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F6B5E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#A23E18',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#5C1900',
+        'light-tertiary': '#723625',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F3',
+        'light-on-background': '#181C1B',
+        'light-surface': '#FAF8F3',
+        'light-on-surface': '#181C1B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE6',
+        'light-surface-container': '#EBE6DA',
+        'light-surface-container-high': '#E2DDD0',
+        'light-surface-container-highest': '#D8D2C4',
+        'light-on-surface-variant': '#3F4946',
+        'light-outline': '#6B7472',
+        'light-outline-variant': '#C8C2B4',
+        'dark-primary': '#86D5C5',
+        'dark-on-primary': '#003730',
+        'dark-primary-container': '#0F6B5E',
+        'dark-on-primary-container': '#99E8D8',
+        'dark-secondary': '#FFB59C',
+        'dark-on-secondary': '#5C1900',
+        'dark-secondary-container': '#852A03',
+        'dark-on-secondary-container': '#FFA080',
+        'dark-tertiary': '#FFB5A0',
+        'dark-on-tertiary': '#552010',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313634',
+        'dark-on-surface-variant': '#BEC9C5',
+        'dark-outline': '#889390',
+        'dark-outline-variant': '#3F4946',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-background text-light-on-surface font-body" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">piano</span>
+          </span>
+          <label for="mobile-song-select" class="sr-only">Selecionar cifra</label>
+          <select id="mobile-song-select" class="rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg py-1 pl-gutter-sm pr-gutter-lg focus:border-light-primary focus:ring-1 focus:ring-light-primary truncate">
+            <option value="moon-river">Moon River</option>
+            <option value="garota-ipanema">Garota de Ipanema</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <a href="../cadencia-biblioteca/CadenciaBiblioteca.html" aria-label="Abrir biblioteca" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">library_music</span>
+          </a>
+          <button id="mobile-share-btn" type="button" aria-label="Compartilhar ou exportar PDF" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">ios_share</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Key & Tempo Strip -->
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-sm py-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tom</span>
+          <button id="mob-transpose-down" type="button" aria-label="Descer meio tom" class="inline-flex items-center justify-center w-5 h-5 rounded-sm hover:bg-light-surface-container text-light-on-surface">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">remove</span>
+          </button>
+          <span id="mob-key-badge" class="font-mono text-mono-sm text-light-primary tabular-nums px-1" data-design-text-token="mono-sm">C</span>
+          <button id="mob-transpose-up" type="button" aria-label="Subir meio tom" class="inline-flex items-center justify-center w-5 h-5 rounded-sm hover:bg-light-surface-container text-light-on-surface">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-sm py-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">BPM</span>
+          <input id="mob-bpm-input" type="number" value="80" min="40" max="240" aria-label="Andamento BPM" class="w-11 bg-transparent border-0 p-0 text-center font-mono text-mono-sm text-light-on-surface tabular-nums focus:ring-0">
+        </div>
+
+        <span id="mob-timesig-badge" class="font-mono text-mono-sm px-gutter-sm py-1 rounded bg-light-surface-container text-light-on-surface tabular-nums" data-design-text-token="mono-sm">3/4</span>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Lead Sheet -->
+    <main class="flex-1 p-gutter-md pb-64">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+        <header class="pb-gutter-sm mb-gutter-md border-b border-light-outline-variant">
+          <p id="mob-sheet-style" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">No estilo de: Jazz Waltz</p>
+          <h1 id="mob-sheet-title" class="font-headline text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">Moon River</h1>
+          <p id="mob-sheet-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums mt-1" data-design-text-token="mono-sm">Tom C | 80 BPM | 3/4</p>
+        </header>
+
+        <!-- 4-Column Compact Real Book Bar Grid -->
+        <div id="mob-chord-grid" class="grid grid-cols-4 gap-y-gutter-md" role="grid" aria-label="Grade de compassos">
+          <!-- Rendered by JS -->
+        </div>
+      </article>
+    </main>
+
+    <!-- Docked Bottom Piano & Practice Transport -->
+    <section class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm" aria-label="Piano e Controle de Prática">
+
+      <!-- Selected Chord + Voicing Selector + Toggle Piano -->
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span id="mob-piano-symbol" class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">C6</span>
+          <span id="mob-piano-notes" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums truncate" data-design-text-token="mono-sm">C · E · G · A</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button id="mob-voicing-cycle-btn" type="button" class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">
+            <span id="mob-voicing-label" data-design-text-token="label-sm">Fundamental</span>
+          </button>
+          <button id="mob-toggle-piano-btn" type="button" aria-expanded="true" aria-label="Mostrar ou ocultar teclado" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container text-light-primary">
+            <span id="mob-piano-chevron" class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact 1.5-Octave Piano Keyboard (C3 - F4) -->
+      <div id="mob-piano-wrap" class="relative w-full h-24 select-none rounded border border-light-outline-variant bg-light-surface-container-highest overflow-hidden" role="group" aria-label="Teclado de piano compacto">
+        <!-- Keys injected by JS -->
+      </div>
+
+      <!-- Bottom Transport & Metronome Row -->
+      <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+        <div class="flex items-center gap-gutter-xs">
+          <button id="mob-play-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span id="mob-play-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span id="mob-play-label" data-design-text-token="label-lg">Praticar</span>
+          </button>
+          <button id="mob-stop-btn" type="button" aria-label="Parar" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">stop</span>
+          </button>
+        </div>
+
+        <!-- Visual Pulse Dots -->
+        <div id="mob-metronome-beats" class="flex items-center gap-1" aria-label="Pulso do compasso">
+          <!-- Beats injected by JS -->
+        </div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button id="mob-metronome-toggle" type="button" aria-pressed="true" aria-label="Alternar metrônomo" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">timer</span>
+          </button>
+          <button id="mob-accomp-toggle" type="button" aria-pressed="true" aria-label="Alternar acompanhamento" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">piano</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="mob-toast" role="status" aria-live="polite" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-gutter-md py-gutter-xs rounded bg-light-on-surface text-light-surface-container-lowest font-label text-label-sm">
+    <span id="mob-toast-msg" data-design-text-token="label-sm">Link copiado!</span>
+  </div>
+
+  <script>
+    (function () {
+      const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+      const SEMITONE_MAP = {
+        'C': 0, 'C#': 1, 'C♯': 1, 'Db': 1, 'D♭': 1,
+        'D': 2, 'D#': 3, 'D♯': 3, 'Eb': 3, 'E♭': 3, 'E': 4,
+        'F': 5, 'F#': 6, 'F♯': 6, 'Gb': 6, 'G♭': 6,
+        'G': 7, 'G#': 8, 'G♯': 8, 'Ab': 8, 'A♭': 8,
+        'A': 9, 'A#': 10, 'A♯': 10, 'Bb': 10, 'B♭': 10, 'B': 11
+      };
+      const QUALITIES = [
+        { suffix: '', intervals: [0, 4, 7] },
+        { suffix: '6', intervals: [0, 4, 7, 9] },
+        { suffix: 'Δ7', intervals: [0, 4, 7, 11] },
+        { suffix: 'Δ7#11', intervals: [0, 4, 7, 11, 18] },
+        { suffix: '-', intervals: [0, 3, 7] },
+        { suffix: '-6', intervals: [0, 3, 7, 9] },
+        { suffix: '-7', intervals: [0, 3, 7, 10] },
+        { suffix: '7', intervals: [0, 4, 7, 10] },
+        { suffix: '7♭9', intervals: [0, 4, 7, 10, 13] },
+        { suffix: '7#11', intervals: [0, 4, 7, 10, 18] },
+        { suffix: 'ø7', intervals: [0, 3, 6, 10] },
+        { suffix: '°7', intervals: [0, 3, 6, 9] }
+      ];
+
+      const SONGS = {
+        'moon-river': {
+          title: 'Moon River',
+          style: 'Jazz Waltz',
+          key: 'C',
+          bpm: 80,
+          timeSig: '3/4',
+          bars: [
+            { chords: ['C6'], section: 'Intro', timeSig: '3/4', barlineLeft: '|' },
+            { chords: ['A7'], barlineLeft: '|' },
+            { chords: ['D-7'], barlineLeft: '|' },
+            { chords: ['G7'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['CΔ7'], section: 'A', repeatLabel: 'Repeat', barlineLeft: '|:' },
+            { chords: ['A-7'], barlineLeft: '|' },
+            { chords: ['FΔ7#11'], barlineLeft: '|' },
+            { chords: ['CΔ7'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['FΔ7#11'], barlineLeft: '|' },
+            { chords: ['CΔ7'], barlineLeft: '|' },
+            { chords: ['Bø7'], barlineLeft: '|' },
+            { chords: ['E7♭9'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['A-'], ending: '1.', barlineLeft: '|' },
+            { chords: ['A-7'], barlineLeft: '|' },
+            { chords: ['FΔ7'], barlineLeft: '|' },
+            { chords: ['Bb7#11'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['A-'], barlineLeft: '|' },
+            { chords: ['F#ø7', 'B7♭9'], barlineLeft: '|' },
+            { chords: ['E-7', 'A7'], barlineLeft: '|' },
+            { chords: ['D-7', 'G7'], barlineLeft: '|', barlineRight: ':|' },
+
+            { chords: ['A-7'], ending: '2.', barlineLeft: '|' },
+            { chords: ['%'], barlineLeft: '|' },
+            { chords: ['F#ø7'], barlineLeft: '|' },
+            { chords: ['F-6'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['CΔ7'], barlineLeft: '|' },
+            { chords: ['FΔ7#11'], barlineLeft: '|' },
+            { chords: ['CΔ7'], barlineLeft: '|' },
+            { chords: ['F7'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['E-7'], section: 'B', barlineLeft: '||' },
+            { chords: ['A-7'], barlineLeft: '|' },
+            { chords: ['Ab7'], barlineLeft: '|' },
+            { chords: ['G7'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['C6'], barlineLeft: '|' },
+            { chords: ['A7'], barlineLeft: '|' },
+            { chords: ['D-7'], barlineLeft: '|' },
+            { chords: ['G7'], barlineLeft: '|', barlineRight: ':|' }
+          ]
+        },
+        'garota-ipanema': {
+          title: 'Garota de Ipanema',
+          style: 'Bossa Nova',
+          key: 'F',
+          bpm: 132,
+          timeSig: '4/4',
+          bars: [
+            { chords: ['FΔ7'], section: 'A', timeSig: '4/4', barlineLeft: '|:' },
+            { chords: ['%'], barlineLeft: '|' },
+            { chords: ['G7'], barlineLeft: '|' },
+            { chords: ['%'], barlineLeft: '|', barlineRight: '|' },
+
+            { chords: ['G-7'], barlineLeft: '|' },
+            { chords: ['Gb7#11'], barlineLeft: '|' },
+            { chords: ['FΔ7'], ending: '1.', barlineLeft: '|' },
+            { chords: ['Gb7'], barlineLeft: '|', barlineRight: ':|' },
+
+            { chords: ['FΔ7'], ending: '2.', barlineLeft: '|' },
+            { chords: ['%'], barlineLeft: '|' },
+            { chords: ['F#Δ7'], section: 'B', barlineLeft: '||' },
+            { chords: ['%'], barlineLeft: '|', barlineRight: '|' }
+          ]
+        }
+      };
+
+      let currentSong = SONGS['moon-river'];
+      let transposeOffset = 0;
+      let selectedBarIdx = 0;
+      let selectedSubIdx = 0;
+      let selectedInversion = 0;
+      let pianoOpen = true;
+      let isPlaying = false;
+      let currentBeat = -1;
+      let metronomeOn = true;
+      let accompOn = true;
+      let timer = null;
+
+      function transposeSymbol(symbol, semi) {
+        if (!symbol || symbol === '%' || semi === 0) return symbol;
+        const m = symbol.match(/^([A-G][#b♯♭]?)(.*)$/);
+        if (!m) return symbol;
+        const root = m[1].replace('♯', '#').replace('♭', 'b');
+        const idx = SEMITONE_MAP[root];
+        if (idx === undefined) return symbol;
+        return NOTE_NAMES[(idx + semi + 120) % 12] + m[2];
+      }
+
+      function parseChord(sym) {
+        const m = sym.match(/^([A-G][#b♯♭]?)(.*)$/);
+        if (!m) return { rootSemi: 0, notes: [48, 52, 55, 57] };
+        const root = m[1].replace('♯', '#').replace('♭', 'b');
+        const suffix = m[2].replace('♯', '#').replace('♭', 'b');
+        const rootSemi = SEMITONE_MAP[root] || 0;
+        const q = QUALITIES.find(x => x.suffix === suffix) || QUALITIES[0];
+        return { rootSemi, notes: q.intervals.map(iv => 48 + rootSemi + iv) };
+      }
+
+      function applyInversion(notes, inv) {
+        const arr = [...notes];
+        const count = inv % arr.length;
+        for (let i = 0; i < count; i++) arr.push(arr.shift() + 12);
+        return arr.map(m => {
+          while (m > 65) m -= 12;
+          while (m < 48) m += 12;
+          return m;
+        });
+      }
+
+      function playNotes(midiNotes) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const now = ctx.currentTime;
+          midiNotes.forEach((m, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(440 * Math.pow(2, (m - 69) / 12), now);
+            gain.gain.setValueAtTime(0.001, now + i * 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.02 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.02 + 0.7);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.02);
+            osc.stop(now + i * 0.02 + 0.75);
+          });
+        } catch (e) {}
+      }
+
+      function playClick(downbeat) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(downbeat ? 1050 : 760, now);
+          gain.gain.setValueAtTime(downbeat ? 0.12 : 0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.045);
+        } catch (e) {}
+      }
+
+      function renderGrid() {
+        const grid = document.getElementById('mob-chord-grid');
+        grid.innerHTML = '';
+
+        currentSong.bars.forEach((bar, idx) => {
+          const isSel = idx === selectedBarIdx;
+          const cell = document.createElement('div');
+          let cls = 'relative min-h-12 px-1 py-1.5 flex items-center justify-around transition-colors ';
+          cls += bar.barlineLeft === '|:' || bar.barlineLeft === '||' ? 'border-l-2 border-light-on-surface ' : 'border-l border-light-on-surface ';
+          if (bar.barlineRight === ':|' || bar.barlineRight === '|') cls += 'border-r border-light-on-surface ';
+          if (bar.ending) cls += 'border-t border-light-on-surface ';
+          cls += isSel ? 'bg-light-primary text-light-on-primary rounded-sm ' : 'hover:bg-light-surface-container-low cursor-pointer ';
+          const totalChars = bar.chords.join('').length;
+          if (bar.chords.length >= 3 && totalChars > 14) {
+            cls += 'col-span-2 ';
+          }
+          cell.className = cls;
+
+          if (bar.section) {
+            const b = document.createElement('span');
+            b.className = 'absolute -top-2.5 left-0.5 px-1 rounded-sm bg-light-on-surface text-light-surface-container-lowest font-label text-label-sm leading-none';
+            b.textContent = bar.section;
+            cell.appendChild(b);
+          }
+          if (bar.ending) {
+            const e = document.createElement('span');
+            e.className = `absolute top-0.5 left-1 font-mono text-mono-sm leading-none ${isSel ? 'text-light-on-primary' : 'text-light-on-surface-variant'}`;
+            e.textContent = bar.ending;
+            cell.appendChild(e);
+          }
+          if (bar.timeSig) {
+            const ts = document.createElement('span');
+            ts.className = `font-mono text-mono-sm mr-0.5 ${isSel ? 'text-light-on-primary' : 'text-light-on-surface'}`;
+            ts.textContent = bar.timeSig;
+            cell.appendChild(ts);
+          }
+
+          const wrap = document.createElement('div');
+          wrap.className = bar.chords.length >= 3
+            ? 'flex-1 grid grid-cols-2 items-center justify-items-center gap-x-1 gap-y-0.5'
+            : 'flex-1 flex flex-wrap items-center justify-around gap-0.5';
+
+          bar.chords.forEach((raw, sIdx) => {
+            const sym = transposeSymbol(raw, transposeOffset);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const sizeCls = bar.chords.length >= 3
+              ? 'text-label-sm leading-tight'
+              : (bar.chords.length === 2 ? 'text-body-sm font-semibold' : 'text-title-md');
+            btn.className = `font-title ${sizeCls} ${
+              isSel ? 'text-light-on-primary' : 'text-light-on-surface'
+            }`;
+            btn.textContent = sym;
+            btn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              selectedBarIdx = idx;
+              selectedSubIdx = sIdx;
+              renderGrid();
+              renderPiano();
+            });
+            wrap.appendChild(btn);
+          });
+          cell.appendChild(wrap);
+
+          cell.addEventListener('click', () => {
+            selectedBarIdx = idx;
+            selectedSubIdx = 0;
+            renderGrid();
+            renderPiano();
+          });
+          grid.appendChild(cell);
+        });
+
+        const k = transposeSymbol(currentSong.key, transposeOffset);
+        document.getElementById('mob-key-badge').textContent = k;
+        document.getElementById('mob-timesig-badge').textContent = currentSong.timeSig;
+        document.getElementById('mob-sheet-title').textContent = currentSong.title;
+        document.getElementById('mob-sheet-style').textContent = `No estilo de: ${currentSong.style}`;
+        document.getElementById('mob-sheet-meta').textContent = `Tom ${k} | ${currentSong.bpm} BPM | ${currentSong.timeSig}`;
+      }
+
+      function renderPiano() {
+        const bar = currentSong.bars[selectedBarIdx];
+        let raw = bar ? (bar.chords[selectedSubIdx] || bar.chords[0]) : 'C6';
+        if (raw === '%' && selectedBarIdx > 0) raw = currentSong.bars[selectedBarIdx - 1].chords[0];
+        const sym = transposeSymbol(raw, transposeOffset);
+        const parsed = parseChord(sym);
+        const voiced = applyInversion(parsed.notes, selectedInversion);
+
+        document.getElementById('mob-piano-symbol').textContent = sym;
+        document.getElementById('mob-piano-notes').textContent = voiced.map(m => NOTE_NAMES[m % 12]).join(' · ');
+        const invLabels = ['Fundamental', '1ª Inv.', '2ª Inv.', '3ª Inv.'];
+        document.getElementById('mob-voicing-label').textContent = invLabels[selectedInversion % voiced.length] || 'Fundamental';
+
+        // Compact 11-white-key piano (C3=48 to F4=65)
+        const kb = document.getElementById('mob-piano-wrap');
+        kb.innerHTML = '';
+        const WHITE_MAP = [48, 50, 52, 53, 55, 57, 59, 60, 62, 64, 65];
+        const BLACK_MAP = [
+          { midi: 49, idx: 0 }, { midi: 51, idx: 1 },
+          { midi: 54, idx: 3 }, { midi: 56, idx: 4 }, { midi: 58, idx: 5 },
+          { midi: 61, idx: 7 }, { midi: 63, idx: 8 }
+        ];
+        const activeSet = new Set(voiced);
+
+        const row = document.createElement('div');
+        row.className = 'flex w-full h-full';
+        WHITE_MAP.forEach(midi => {
+          const isAct = activeSet.has(midi);
+          const isRoot = isAct && (midi % 12 === parsed.rootSemi);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `flex-1 h-full border-r border-light-outline-variant last:border-r-0 flex flex-col items-center justify-end pb-1 ${
+            isAct ? (isRoot ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-primary text-light-on-primary') : 'bg-light-surface-container-lowest text-light-on-surface-variant'
+          }`;
+          if (isAct) {
+            const s = document.createElement('span');
+            s.className = 'font-mono text-mono-sm leading-none';
+            s.textContent = NOTE_NAMES[midi % 12];
+            btn.appendChild(s);
+          }
+          btn.addEventListener('click', () => playNotes([midi]));
+          row.appendChild(btn);
+        });
+        kb.appendChild(row);
+
+        BLACK_MAP.forEach(({ midi, idx }) => {
+          const isAct = activeSet.has(midi);
+          const isRoot = isAct && (midi % 12 === parsed.rootSemi);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.style.left = `${((idx + 0.68) / 11) * 100}%`;
+          b.style.width = `${(0.64 / 11) * 100}%`;
+          b.style.height = '58%';
+          b.className = `absolute top-0 z-10 rounded-b-sm border border-light-on-surface flex flex-col items-center justify-end pb-0.5 ${
+            isAct ? (isRoot ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-primary text-light-on-primary') : 'bg-light-on-surface text-light-surface-container-lowest'
+          }`;
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playNotes([midi]);
+          });
+          kb.appendChild(b);
+        });
+      }
+
+      function renderBeats() {
+        const beats = parseInt(currentSong.timeSig.split('/')[0], 10) || 4;
+        const wrap = document.getElementById('mob-metronome-beats');
+        wrap.innerHTML = '';
+        for (let i = 0; i < beats; i++) {
+          const dot = document.createElement('span');
+          const act = isPlaying && currentBeat === i;
+          dot.className = `inline-flex items-center justify-center w-5 h-5 rounded-full font-mono text-mono-sm tabular-nums ${
+            act ? (i === 0 ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-primary text-light-on-primary') : 'bg-light-surface-container text-light-on-surface-variant'
+          }`;
+          dot.textContent = String(i + 1);
+          wrap.appendChild(dot);
+        }
+      }
+
+      function step() {
+        const beats = parseInt(currentSong.timeSig.split('/')[0], 10) || 4;
+        currentBeat += 1;
+        if (currentBeat >= beats) {
+          currentBeat = 0;
+          selectedBarIdx = (selectedBarIdx + 1) % currentSong.bars.length;
+          selectedSubIdx = 0;
+          renderGrid();
+          renderPiano();
+          if (accompOn) {
+            const bar = currentSong.bars[selectedBarIdx];
+            const raw = bar.chords[0] === '%' && selectedBarIdx > 0 ? currentSong.bars[selectedBarIdx - 1].chords[0] : bar.chords[0];
+            playNotes(applyInversion(parseChord(transposeSymbol(raw, transposeOffset)).notes, selectedInversion));
+          }
+        }
+        if (metronomeOn) playClick(currentBeat === 0);
+        renderBeats();
+      }
+
+      document.getElementById('mob-play-btn').addEventListener('click', () => {
+        if (isPlaying) {
+          isPlaying = false;
+          clearInterval(timer);
+          document.getElementById('mob-play-icon').textContent = 'play_arrow';
+          document.getElementById('mob-play-label').textContent = 'Praticar';
+          renderBeats();
+        } else {
+          isPlaying = true;
+          currentBeat = -1;
+          document.getElementById('mob-play-icon').textContent = 'pause';
+          document.getElementById('mob-play-label').textContent = 'Pausar';
+          step();
+          timer = setInterval(step, Math.max(250, Math.round(60000 / (currentSong.bpm || 80))));
+        }
+      });
+
+      document.getElementById('mob-stop-btn').addEventListener('click', () => {
+        isPlaying = false;
+        clearInterval(timer);
+        currentBeat = -1;
+        selectedBarIdx = 0;
+        selectedSubIdx = 0;
+        document.getElementById('mob-play-icon').textContent = 'play_arrow';
+        document.getElementById('mob-play-label').textContent = 'Praticar';
+        renderGrid();
+        renderPiano();
+        renderBeats();
+      });
+
+      document.getElementById('mob-voicing-cycle-btn').addEventListener('click', () => {
+        selectedInversion = (selectedInversion + 1) % 4;
+        renderPiano();
+      });
+
+      document.getElementById('mob-toggle-piano-btn').addEventListener('click', () => {
+        pianoOpen = !pianoOpen;
+        document.getElementById('mob-piano-wrap').classList.toggle('hidden', !pianoOpen);
+        document.getElementById('mob-piano-chevron').textContent = pianoOpen ? 'expand_more' : 'expand_less';
+      });
+
+      document.getElementById('mob-transpose-up').addEventListener('click', () => {
+        transposeOffset += 1;
+        renderGrid();
+        renderPiano();
+      });
+
+      document.getElementById('mob-transpose-down').addEventListener('click', () => {
+        transposeOffset -= 1;
+        renderGrid();
+        renderPiano();
+      });
+
+      document.getElementById('mob-bpm-input').addEventListener('input', (e) => {
+        currentSong.bpm = Number(e.target.value) || 80;
+        renderGrid();
+      });
+
+      document.getElementById('mobile-song-select').addEventListener('change', (e) => {
+        currentSong = SONGS[e.target.value];
+        transposeOffset = 0;
+        selectedBarIdx = 0;
+        selectedSubIdx = 0;
+        document.getElementById('mob-bpm-input').value = currentSong.bpm;
+        renderGrid();
+        renderPiano();
+        renderBeats();
+      });
+
+      document.getElementById('mobile-share-btn').addEventListener('click', () => {
+        const toast = document.getElementById('mob-toast');
+        document.getElementById('mob-toast-msg').textContent = `Link de "${currentSong.title}" copiado!`;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2000);
+      });
+
+      document.getElementById('mob-metronome-toggle').addEventListener('click', (e) => {
+        metronomeOn = !metronomeOn;
+        e.currentTarget.setAttribute('aria-pressed', metronomeOn ? 'true' : 'false');
+        e.currentTarget.className = `inline-flex items-center justify-center w-8 h-8 rounded-full ${
+          metronomeOn ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low border border-light-outline-variant text-light-on-surface'
+        }`;
+      });
+
+      document.getElementById('mob-accomp-toggle').addEventListener('click', (e) => {
+        accompOn = !accompOn;
+        e.currentTarget.setAttribute('aria-pressed', accompOn ? 'true' : 'false');
+        e.currentTarget.className = `inline-flex items-center justify-center w-8 h-8 rounded-full ${
+          accompOn ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low border border-light-outline-variant text-light-on-surface'
+        }`;
+      });
+
+      renderGrid();
+      renderPiano();
+      renderBeats();
+    })();
+  </script>
+
+
+</body></html>

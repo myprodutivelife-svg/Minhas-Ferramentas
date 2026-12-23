@@ -1,0 +1,6 @@
+{
+  "name": "Cadência",
+  "description": "Estúdio editorial de cifras em grade Real Book, dicionário de acordes e voicings interativos no piano.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,720 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadência — Biblioteca &amp; Repertório</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005147',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F6B5E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#A23E18',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#5C1900',
+        'light-tertiary': '#723625',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F3',
+        'light-on-background': '#181C1B',
+        'light-surface': '#FAF8F3',
+        'light-on-surface': '#181C1B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE6',
+        'light-surface-container': '#EBE6DA',
+        'light-surface-container-high': '#E2DDD0',
+        'light-surface-container-highest': '#D8D2C4',
+        'light-on-surface-variant': '#3F4946',
+        'light-outline': '#6B7472',
+        'light-outline-variant': '#C8C2B4',
+        'dark-primary': '#86D5C5',
+        'dark-on-primary': '#003730',
+        'dark-primary-container': '#0F6B5E',
+        'dark-on-primary-container': '#99E8D8',
+        'dark-secondary': '#FFB59C',
+        'dark-on-secondary': '#5C1900',
+        'dark-secondary-container': '#852A03',
+        'dark-on-secondary-container': '#FFA080',
+        'dark-tertiary': '#FFB5A0',
+        'dark-on-tertiary': '#552010',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313634',
+        'dark-on-surface-variant': '#BEC9C5',
+        'dark-outline': '#889390',
+        'dark-outline-variant': '#3F4946',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-surface font-body" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Studio Header (Shell Parity with Workspace) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand + Navigation -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">piano</span>
+            </span>
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Cadência</span>
+          </div>
+
+          <div class="h-6 w-px bg-light-outline-variant hidden sm:block" aria-hidden="true"></div>
+
+          <nav aria-label="Navegação principal" class="flex items-center gap-gutter-xs">
+            <a href="../cadencia-workspace/CadenciaWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-lg">Editor &amp; Piano</span>
+            </a>
+            <a href="CadenciaBiblioteca.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">library_music</span>
+              <span data-design-text-token="label-lg">Biblioteca</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Primary Action -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="new-chart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Nova cifra</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Library Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-gutter-lg pb-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- LEFT RAIL (3/12): Listas de Estudo -->
+      <aside class="lg:col-span-3 flex flex-col gap-gutter-md" aria-label="Listas de estudo">
+        <div class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Listas de estudo</h2>
+            <button id="open-new-list-btn" type="button" aria-label="Criar nova lista de estudo" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">playlist_add</span>
+            </button>
+          </div>
+
+          <ul id="study-lists-nav" class="flex flex-col gap-gutter-xs" role="listbox" aria-label="Filtrar por lista de estudo">
+            <!-- Study lists rendered by JS -->
+          </ul>
+
+          <!-- Inline Create Study List Form (hidden by default) -->
+          <div id="new-list-form" hidden class="hidden flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nome da lista</span>
+              <input id="new-list-name" type="text" placeholder="Ex: Repertório Sexta-feira" class="w-full px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <div class="flex items-center justify-end gap-gutter-xs">
+              <button id="cancel-new-list-btn" type="button" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">Cancelar</button>
+              <button id="save-new-list-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Criar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Practice Summary Card -->
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">music_note</span>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Resumo do repertório</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant">
+              <span class="font-mono text-headline-md text-light-primary tabular-nums block" id="stat-total-charts" data-design-text-token="headline-md">8</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cifras salvas</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant">
+              <span class="font-mono text-headline-md text-light-secondary tabular-nums block" id="stat-total-favs" data-design-text-token="headline-md">3</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Favoritas</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT (9/12): Search, Filters & Saved Charts Grid -->
+      <section class="lg:col-span-9 flex flex-col gap-gutter-md" aria-label="Cifras salvas">
+
+        <!-- Page Heading + Search & Sort -->
+        <div class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+            <div>
+              <h1 id="active-list-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Todas as cifras</h1>
+              <p id="active-list-subtitle" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Gerencie suas grades de compasso, organize listas de estudo e abra qualquer música no piano.</p>
+            </div>
+            <span id="visible-count-badge" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">8 cifras</span>
+          </div>
+
+          <!-- Search + Style Filter + Sort -->
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 min-w-64">
+              <span class="sr-only">Buscar cifra por título, estilo ou tom</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="lib-search" type="search" placeholder="Buscar por título, estilo ou tonalidade (ex: Moon River, Bossa, Tom F)" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </label>
+
+            <div class="flex items-center gap-gutter-xs">
+              <label for="lib-sort" class="font-label text-label-sm text-light-on-surface-variant">Ordenar:</label>
+              <select id="lib-sort" class="rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm py-gutter-sm pl-gutter-sm pr-gutter-lg focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="recent">Mais recentes</option>
+                <option value="az">Título (A–Z)</option>
+                <option value="bpm">Andamento (BPM)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Style Filter Chips -->
+          <div id="style-filter-chips" class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filtrar por estilo musical">
+            <!-- Filter chips injected by JS -->
+          </div>
+        </div>
+
+        <!-- Saved Chord Charts Grid -->
+        <div id="library-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Chart cards injected by JS -->
+        </div>
+
+        <!-- Empty State (hidden when items exist) -->
+        <div id="library-empty" hidden class="hidden p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex-col items-center justify-center text-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-display-lg text-light-outline" aria-hidden="true">library_music</span>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Nenhuma cifra encontrada</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">Tente limpar os filtros de busca ou crie uma nova cifra em grade de compassos.</p>
+          <button id="reset-filters-btn" type="button" class="mt-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-primary hover:bg-light-surface-container">Limpar filtros</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="lib-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-gutter-md py-gutter-sm rounded bg-light-on-surface text-light-surface-container-lowest font-label text-label-lg">
+    <span id="lib-toast-msg" data-design-text-token="label-lg">Lista atualizada</span>
+  </div>
+
+  <script>
+    (function () {
+      const STUDY_LISTS = [
+        { id: 'all', name: 'Todas as cifras', icon: 'library_music', desc: 'Gerencie suas grades de compasso, organize listas de estudo e abra qualquer música no piano.' },
+        { id: 'favs', name: 'Favoritas', icon: 'star', desc: 'Cifras marcadas para acesso rápido durante o estudo.' },
+        { id: 'jazz-standards', name: 'Jazz Standards', icon: 'music_note', desc: 'Repertório clássico de Real Book com cadências II–V–I e tensões alteradas.' },
+        { id: 'bossa-mpb', name: 'Bossa Nova & MPB', icon: 'graphic_eq', desc: 'Clássicos brasileiros com inversões e voicings de piano.' },
+        { id: 'estudo-voicings', name: 'Estudo de Voicings', icon: 'piano', desc: 'Músicas selecionadas para treinar aberturas Drop 2 e inversões.' }
+      ];
+
+      const CHARTS = [
+        {
+          id: 'moon-river',
+          title: 'Moon River',
+          composer: 'Henry Mancini',
+          style: 'Jazz Waltz',
+          key: 'C',
+          bpm: 80,
+          timeSig: '3/4',
+          barsCount: 36,
+          previewBars: ['C6', 'A7', 'D-7', 'G7'],
+          favorite: true,
+          lists: ['jazz-standards', 'estudo-voicings'],
+          updatedAt: 'Hoje'
+        },
+        {
+          id: 'garota-ipanema',
+          title: 'Garota de Ipanema',
+          composer: 'Tom Jobim',
+          style: 'Bossa Nova',
+          key: 'F',
+          bpm: 132,
+          timeSig: '4/4',
+          barsCount: 40,
+          previewBars: ['FΔ7', '%', 'G7', 'G-7 Gb7'],
+          favorite: true,
+          lists: ['bossa-mpb', 'estudo-voicings'],
+          updatedAt: 'Ontem'
+        },
+        {
+          id: 'autumn-leaves',
+          title: 'Autumn Leaves',
+          composer: 'Joseph Kosma',
+          style: 'Medium Swing',
+          key: 'G-',
+          bpm: 140,
+          timeSig: '4/4',
+          barsCount: 32,
+          previewBars: ['C-7', 'F7', 'BbΔ7', 'EbΔ7'],
+          favorite: true,
+          lists: ['jazz-standards', 'estudo-voicings'],
+          updatedAt: '3 dias atrás'
+        },
+        {
+          id: 'wave',
+          title: 'Wave',
+          composer: 'Tom Jobim',
+          style: 'Bossa Nova',
+          key: 'D',
+          bpm: 126,
+          timeSig: '4/4',
+          barsCount: 44,
+          previewBars: ['DΔ7', 'B°7', 'A-7', 'D7♭9'],
+          favorite: false,
+          lists: ['bossa-mpb'],
+          updatedAt: '5 dias atrás'
+        },
+        {
+          id: 'blue-bossa',
+          title: 'Blue Bossa',
+          composer: 'Kenny Dorham',
+          style: 'Bossa Nova',
+          key: 'C-',
+          bpm: 138,
+          timeSig: '4/4',
+          barsCount: 16,
+          previewBars: ['C-7', '%', 'F-7', '%'],
+          favorite: false,
+          lists: ['jazz-standards', 'bossa-mpb'],
+          updatedAt: '1 sem. atrás'
+        },
+        {
+          id: 'stella',
+          title: 'Stella by Starlight',
+          composer: 'Victor Young',
+          style: 'Ballad',
+          key: 'Bb',
+          bpm: 72,
+          timeSig: '4/4',
+          barsCount: 32,
+          previewBars: ['Eø7', 'A7♭9', 'C-7', 'F7'],
+          favorite: false,
+          lists: ['jazz-standards'],
+          updatedAt: '2 sem. atrás'
+        },
+        {
+          id: 'chega-de-saudade',
+          title: 'Chega de Saudade',
+          composer: 'Tom Jobim & Vinícius',
+          style: 'Bossa Nova',
+          key: 'D-',
+          bpm: 144,
+          timeSig: '2/4',
+          barsCount: 64,
+          previewBars: ['D-7', 'E7/B', 'Eø7', 'A7♭9'],
+          favorite: false,
+          lists: ['bossa-mpb'],
+          updatedAt: '2 sem. atrás'
+        },
+        {
+          id: 'all-the-things',
+          title: 'All the Things You Are',
+          composer: 'Jerome Kern',
+          style: 'Medium Swing',
+          key: 'Ab',
+          bpm: 136,
+          timeSig: '4/4',
+          barsCount: 36,
+          previewBars: ['F-7', 'Bb-7', 'Eb7', 'AbΔ7'],
+          favorite: false,
+          lists: ['jazz-standards', 'estudo-voicings'],
+          updatedAt: '1 mês atrás'
+        }
+      ];
+
+      let activeListId = 'all';
+      let activeStyle = 'Todos';
+      let searchQuery = '';
+      let sortBy = 'recent';
+
+      function showToast(msg) {
+        const toast = document.getElementById('lib-toast');
+        document.getElementById('lib-toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2200);
+      }
+
+      function getListCount(listId) {
+        if (listId === 'all') return CHARTS.length;
+        if (listId === 'favs') return CHARTS.filter(c => c.favorite).length;
+        return CHARTS.filter(c => c.lists.includes(listId)).length;
+      }
+
+      function renderStudyLists() {
+        const nav = document.getElementById('study-lists-nav');
+        nav.innerHTML = '';
+
+        STUDY_LISTS.forEach(list => {
+          const isActive = list.id === activeListId;
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.className = `w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-left transition-colors duration-state-change ${
+            isActive
+              ? 'bg-light-primary text-light-on-primary'
+              : 'text-light-on-surface hover:bg-light-surface-container-low'
+          }`;
+
+          const left = document.createElement('span');
+          left.className = 'flex items-center gap-gutter-sm min-w-0';
+          left.innerHTML = `<span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">${list.icon}</span><span class="font-label text-label-lg truncate">${list.name}</span>`;
+
+          const count = document.createElement('span');
+          count.className = `font-mono text-mono-sm tabular-nums px-1.5 py-0.5 rounded-full ${
+            isActive ? 'bg-light-primary-container text-light-on-primary' : 'bg-light-surface-container text-light-on-surface-variant'
+          }`;
+          count.textContent = getListCount(list.id);
+
+          btn.appendChild(left);
+          btn.appendChild(count);
+          btn.addEventListener('click', () => {
+            activeListId = list.id;
+            renderStudyLists();
+            renderLibrary();
+          });
+          li.appendChild(btn);
+          nav.appendChild(li);
+        });
+
+        document.getElementById('stat-total-charts').textContent = CHARTS.length;
+        document.getElementById('stat-total-favs').textContent = CHARTS.filter(c => c.favorite).length;
+      }
+
+      function renderStyleChips() {
+        const styles = ['Todos', 'Jazz Waltz', 'Bossa Nova', 'Medium Swing', 'Ballad'];
+        const wrap = document.getElementById('style-filter-chips');
+        wrap.innerHTML = '';
+        styles.forEach(st => {
+          const isSel = st === activeStyle;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.setAttribute('data-component-id', isSel ? 'chip-filter-selected' : 'chip-action');
+          chip.setAttribute('data-component-type', 'chip');
+          chip.setAttribute('data-component-variant', isSel ? 'filter' : 'action');
+          chip.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          chip.className = `inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm border transition-colors duration-state-change ${
+            isSel
+              ? 'bg-light-primary text-light-on-primary border-light-primary'
+              : 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant hover:bg-light-surface-container'
+          }`;
+          chip.textContent = st;
+          chip.addEventListener('click', () => {
+            activeStyle = st;
+            renderStyleChips();
+            renderLibrary();
+          });
+          wrap.appendChild(chip);
+        });
+      }
+
+      function renderLibrary() {
+        const activeListObj = STUDY_LISTS.find(l => l.id === activeListId) || STUDY_LISTS[0];
+        document.getElementById('active-list-heading').textContent = activeListObj.name;
+        document.getElementById('active-list-subtitle').textContent = activeListObj.desc;
+
+        let filtered = CHARTS.filter(c => {
+          if (activeListId === 'favs' && !c.favorite) return false;
+          if (activeListId !== 'all' && activeListId !== 'favs' && !c.lists.includes(activeListId)) return false;
+          if (activeStyle !== 'Todos' && c.style !== activeStyle) return false;
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            const hay = `${c.title} ${c.composer} ${c.style} tom ${c.key}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (sortBy === 'az') filtered.sort((a, b) => a.title.localeCompare(b.title));
+        else if (sortBy === 'bpm') filtered.sort((a, b) => a.bpm - b.bpm);
+
+        document.getElementById('visible-count-badge').textContent = `${filtered.length} ${filtered.length === 1 ? 'cifra' : 'cifras'}`;
+
+        const grid = document.getElementById('library-grid');
+        const empty = document.getElementById('library-empty');
+        grid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          grid.classList.add('hidden');
+          empty.hidden = false;
+          empty.classList.remove('hidden');
+          empty.classList.add('flex');
+          return;
+        }
+
+        grid.classList.remove('hidden');
+        empty.hidden = true;
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+
+        filtered.forEach(chart => {
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'h-full p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change';
+
+          // Header
+          const header = document.createElement('header');
+          header.className = 'flex items-start justify-between gap-gutter-sm';
+          header.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center gap-gutter-xs mb-gutter-xs">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">${chart.style}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">${chart.updatedAt}</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-light-on-surface truncate" data-design-text-token="headline-md">${chart.title}</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${chart.composer}</p>
+            </div>
+          `;
+
+          const favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.setAttribute('aria-label', chart.favorite ? `Remover ${chart.title} dos favoritos` : `Favoritar ${chart.title}`);
+          favBtn.className = `inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container transition-colors ${
+            chart.favorite ? 'text-light-secondary' : 'text-light-outline'
+          }`;
+          favBtn.innerHTML = `<span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' ${chart.favorite ? 1 : 0};" aria-hidden="true">star</span>`;
+          favBtn.addEventListener('click', () => {
+            chart.favorite = !chart.favorite;
+            renderStudyLists();
+            renderLibrary();
+            showToast(chart.favorite ? `${chart.title} adicionada às favoritas` : `${chart.title} removida das favoritas`);
+          });
+          header.appendChild(favBtn);
+
+          // Mini 4-bar Real Book preview strip
+          const preview = document.createElement('div');
+          preview.className = 'grid grid-cols-4 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden';
+          chart.previewBars.forEach((barText, i) => {
+            const b = document.createElement('div');
+            b.className = `px-gutter-sm py-gutter-sm text-center font-title text-title-md text-light-on-surface ${i > 0 ? 'border-l border-light-outline-variant' : ''}`;
+            b.textContent = barText;
+            preview.appendChild(b);
+          });
+
+          // Metadata row
+          const meta = document.createElement('div');
+          meta.className = 'flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+          meta.innerHTML = `
+            <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container text-light-primary">Tom ${chart.key}</span>
+            <span>${chart.bpm} BPM</span>
+            <span aria-hidden="true">·</span>
+            <span>${chart.timeSig}</span>
+            <span aria-hidden="true">·</span>
+            <span>${chart.barsCount} compassos</span>
+          `;
+
+          // Footer Actions
+          const footer = document.createElement('footer');
+          footer.className = 'flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant';
+
+          const listSelectWrap = document.createElement('div');
+          listSelectWrap.className = 'flex items-center gap-gutter-xs';
+          const listSel = document.createElement('select');
+          listSel.setAttribute('aria-label', `Adicionar ${chart.title} a uma lista`);
+          listSel.className = 'rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm py-1 pl-gutter-sm pr-gutter-lg focus:border-light-primary focus:ring-1 focus:ring-light-primary';
+          const defaultOpt = document.createElement('option');
+          defaultOpt.value = '';
+          defaultOpt.textContent = '+ Lista de estudo';
+          listSel.appendChild(defaultOpt);
+          STUDY_LISTS.filter(l => l.id !== 'all' && l.id !== 'favs').forEach(l => {
+            const opt = document.createElement('option');
+            opt.value = l.id;
+            opt.textContent = chart.lists.includes(l.id) ? `✓ ${l.name}` : l.name;
+            listSel.appendChild(opt);
+          });
+          listSel.addEventListener('change', (e) => {
+            const lid = e.target.value;
+            if (!lid) return;
+            const listName = STUDY_LISTS.find(l => l.id === lid)?.name || 'lista';
+            if (chart.lists.includes(lid)) {
+              chart.lists = chart.lists.filter(x => x !== lid);
+              showToast(`${chart.title} removida de ${listName}`);
+            } else {
+              chart.lists.push(lid);
+              showToast(`${chart.title} adicionada a ${listName}`);
+            }
+            e.target.value = '';
+            renderStudyLists();
+            renderLibrary();
+          });
+          listSelectWrap.appendChild(listSel);
+
+          const openLink = document.createElement('a');
+          openLink.href = '../cadencia-workspace/CadenciaWorkspace.html';
+          openLink.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors';
+          openLink.innerHTML = `<span data-design-text-token="label-sm">Abrir no editor</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>`;
+
+          footer.appendChild(listSelectWrap);
+          footer.appendChild(openLink);
+
+          const topGroup = document.createElement('div');
+          topGroup.className = 'flex flex-col gap-gutter-sm';
+          topGroup.appendChild(header);
+          topGroup.appendChild(preview);
+          topGroup.appendChild(meta);
+
+          card.appendChild(topGroup);
+          card.appendChild(footer);
+          grid.appendChild(card);
+        });
+      }
+
+      // Events
+      document.getElementById('lib-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLibrary();
+      });
+
+      document.getElementById('lib-sort').addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderLibrary();
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        activeListId = 'all';
+        activeStyle = 'Todos';
+        searchQuery = '';
+        document.getElementById('lib-search').value = '';
+        renderStudyLists();
+        renderStyleChips();
+        renderLibrary();
+      });
+
+      const newListForm = document.getElementById('new-list-form');
+      document.getElementById('open-new-list-btn').addEventListener('click', () => {
+        newListForm.hidden = false;
+        newListForm.classList.remove('hidden');
+        newListForm.classList.add('flex');
+        document.getElementById('new-list-name').focus();
+      });
+
+      document.getElementById('cancel-new-list-btn').addEventListener('click', () => {
+        newListForm.hidden = true;
+        newListForm.classList.add('hidden');
+        newListForm.classList.remove('flex');
+      });
+
+      document.getElementById('save-new-list-btn').addEventListener('click', () => {
+        const name = document.getElementById('new-list-name').value.trim();
+        if (!name) return;
+        const id = 'list-' + Date.now();
+        STUDY_LISTS.push({
+          id: id,
+          name: name,
+          icon: 'queue_music',
+          desc: `Lista personalizada de estudo: ${name}.`
+        });
+        document.getElementById('new-list-name').value = '';
+        newListForm.hidden = true;
+        newListForm.classList.add('hidden');
+        newListForm.classList.remove('flex');
+        activeListId = id;
+        renderStudyLists();
+        renderLibrary();
+        showToast(`Lista "${name}" criada!`);
+      });
+
+      document.getElementById('new-chart-btn').addEventListener('click', () => {
+        window.location.href = '../cadencia-workspace/CadenciaWorkspace.html';
+      });
+
+      // Init
+      renderStudyLists();
+      renderStyleChips();
+      renderLibrary();
+    })();
+  </script>
+
+
+</body></html>
